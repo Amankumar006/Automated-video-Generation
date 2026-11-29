@@ -849,7 +849,11 @@ class LLMRouter:
                     model_name,
                     generation_config={"response_mime_type": "application/json"}
                 )
-                resp = model.generate_content(prompt)
+                # Bound the whole SDK call, including its implicit retries. Without
+                # this, an unavailable model can consume ten minutes per attempt.
+                resp = model.generate_content(
+                    prompt, request_options={"timeout": 30, "retry": None}
+                )
                 if resp and resp.text:
                     sanitized = sanitize_markdown_json(resp.text)
                     parsed = robust_json_loads(sanitized)
@@ -1183,7 +1187,9 @@ class LLMRouter:
                     )
                 else:
                     model = active_genai.GenerativeModel(model_name)
-                resp = model.generate_content(prompt)
+                resp = model.generate_content(
+                    prompt, request_options={"timeout": 30, "retry": None}
+                )
                 if resp and resp.text:
                     quota_tracker.record_success("gemini")
                     quota_tracker.record_success("gemini_vision")
