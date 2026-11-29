@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-29",
+  "total_reels": 1,
+  "reels": [
+    {
+      "reel_index": 1,
+      "timestamp": "2026-11-29 13:02:11 UTC",
+      "paper_id": "gh_n8n_io_nod",
+      "title": "nod: Open source personal agent with its own computer",
+      "category": "mechanism_deepdive",
+      "source": "github",
+      "taxonomy": "general",
+      "analytics_multiplier": 1.0,
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_nod_personal_agent_mechanism_deepdive.mp4",
+      "resolution": "1440x2560 @ 60fps",
+      "editorial_notes": {
+        "selected_index": 7,
+        "reasoning": "This aligns perfectly with the 'hardware_efficiency' multiplier (1.58x). It introduces the concept of an 'agent-on-a-machine' (local compute) which is a high-fascination topic that contrasts with standard cloud-only LLM workflows.",
+        "recommended_hook": "What if your AI agent had its own dedicated computer to handle your boring, repetitive life chores?",
+        "suggested_everyday_analogy": "A dedicated personal assistant sitting at a separate desk in your office, exclusively handling your paperwork so you can focus on the big decisions."
+      },
+      "content_format": "tool_reaction",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "nod: Open source personal agent with its own computer",
+        "source_url": "https://github.com/n8n-io/nod",
+        "source_date": "2026-11-29T12:51:43Z",
+        "source_claims": [
+          "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n. Key open-source repository: n8n-io/nod with 5,076 GitHub stars."
+        ],
+        "risk_flags": [],
+        "primary_segment": "developer",
+        "viewer_problem": "Builders need to know what nod: Open source personal agent with its own computer changes in a real workflow.",
+        "promised_payoff": "Leave knowing when to try nod: Open source personal agent with its own computer and what limitation to expect.",
+        "proof_asset": "source code or execution kernel",
+        "recommended_hook": "How nod actually runs inside your GPU memory",
+        "recommended_format": "practical_demo",
+        "format_profile": {
+          "label": "Practical demo",
+          "brief": "Show a real workflow, result, limitation, and who should use it."
+        },
+        "score": 65.87,
+        "score_breakdown": {
+          "demand": 1.47,
+          "utility": 14.8,
+          "demonstrability": 14.6,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 10.0
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "can show a concrete mechanism or proof",
+          "is within the latest window",
+          "matches the global builder audience"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 2,
+        "format_target": 8,
+        "format_count_before_selection": 5
+      }
+    }
+  ]
+}

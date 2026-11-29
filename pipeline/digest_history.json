@@ -1121,6 +1121,56 @@
         "format_count_before_selection": 1
       },
       "content_format": "comparison"
+    },
+    "gh_n8n_io_nod": {
+      "title": "nod: Open source personal agent with its own computer",
+      "category": "mechanism_deepdive",
+      "source": "github",
+      "produced_at": "2026-11-29T13:06:44.016201+00:00",
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_nod_personal_agent_mechanism_deepdive.mp4",
+      "status": "completed",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "nod: Open source personal agent with its own computer",
+        "source_url": "https://github.com/n8n-io/nod",
+        "source_date": "2026-11-29T12:51:43Z",
+        "source_claims": [
+          "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n. Key open-source repository: n8n-io/nod with 5,076 GitHub stars."
+        ],
+        "risk_flags": [],
+        "primary_segment": "developer",
+        "viewer_problem": "Builders need to know what nod: Open source personal agent with its own computer changes in a real workflow.",
+        "promised_payoff": "Leave knowing when to try nod: Open source personal agent with its own computer and what limitation to expect.",
+        "proof_asset": "source code or execution kernel",
+        "recommended_hook": "How nod actually runs inside your GPU memory",
+        "recommended_format": "practical_demo",
+        "format_profile": {
+          "label": "Practical demo",
+          "brief": "Show a real workflow, result, limitation, and who should use it."
+        },
+        "score": 65.87,
+        "score_breakdown": {
+          "demand": 1.47,
+          "utility": 14.8,
+          "demonstrability": 14.6,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 10.0
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "can show a concrete mechanism or proof",
+          "is within the latest window",
+          "matches the global builder audience"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 2,
+        "format_target": 8,
+        "format_count_before_selection": 5
+      },
+      "content_format": "practical_demo"
     }
   }
 }
