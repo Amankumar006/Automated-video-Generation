@@ -218,6 +218,11 @@ class VLMCritic:
                         print(f"⏱️ [VLMCritic] Gemini Vision timed out after {self.request_timeout_seconds:.0f}s; using fallback.")
                         break
                     if is_quota_error(e) or "resourceexhausted" in err_msg.lower() or "429" in err_msg:
+                        # Daily model quotas can differ; a model-scoped 429 does
+                        # not establish that every configured vision model is out.
+                        if "model:" in err_msg.lower() or "quota_dimensions" in err_msg.lower():
+                            print(f"⚠️ [VLMCritic] Model-specific quota exhausted on '{model_cand}'; trying the next vision model.")
+                            continue
                         quota_tracker.record_exhausted("gemini_vision", f"Quota error on {model_cand}: {err_msg}")
                         print(f"🚫 [VLMCritic] Gemini Vision quota exhausted on '{model_cand}'. Breaking to Ollama Cloud Vision...")
                         break

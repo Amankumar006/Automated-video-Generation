@@ -377,6 +377,31 @@ def test_vlm_critic_attempts_vision_when_text_is_exhausted(tmp_path):
         assert quota_tracker.is_exhausted("gemini")
 
 
+def test_vlm_critic_tries_next_model_after_model_specific_quota(tmp_path):
+    from PIL import Image
+
+    image = tmp_path / "frame.png"
+    Image.new("RGB", (20, 20)).save(image)
+    with patch.dict(os.environ, {"GEMINI_API_KEY": "test_key"}), \
+         patch("pipeline.vlm_critic.MODEL_FALLBACKS", ["first", "second"]), \
+         patch("pipeline.vlm_critic.genai") as mock_genai:
+        critic = VLMCritic()
+        first, second = MagicMock(), MagicMock()
+        first.generate_content.side_effect = Exception("429 quota exceeded for model: first")
+        second.generate_content.return_value.text = json.dumps({
+            "overall_score": 9, "passed": True, "semantic_alignment_score": 9,
+            "chalkboard_compliance_score": 9, "safe_zone_score": 9,
+            "pedagogical_clarity_score": 9, "primary_observation": "Inspected",
+            "detected_entities": [], "suggested_patches": [],
+        })
+        mock_genai.GenerativeModel.side_effect = [first, second]
+        report = critic.audit_keyframe(str(image), {"title": "Test", "beats": [{"beat_id": 1}], "math_formulas": []}, 1)
+        assert mock_genai.GenerativeModel.call_count == 2
+        assert report["inspection_status"] == "inspected"
+        assert report["model_used"] == "second"
+        assert quota_tracker.is_healthy("gemini_vision")
+
+
 def test_vlm_critic_immediate_skip_when_vision_exhausted():
     """Verify subsequent keyframe audits immediately skip Gemini vision without timeouts."""
     critic = VLMCritic()
