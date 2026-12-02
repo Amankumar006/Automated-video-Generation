@@ -47,6 +47,15 @@ def reject_known_fabricated_defaults(spec: Dict[str, Any], publishing: bool) -> 
         if r"\mathrm{Throughput}_{\mathrm{SOTA}}" in latex and "2.5" in latex and r"\times" in latex:
             raise RuntimeError("Publication blocked: template contains a known fabricated throughput formula")
 
+def enforce_visual_quality_for_publication(report: Dict[str, Any], required: bool, allow_provider_outage: bool) -> None:
+    """An unavailable visual reviewer cannot certify a production video."""
+    if not required:
+        return
+    if report.get("provider_unavailable") and not allow_provider_outage:
+        raise RuntimeError("Visual review unavailable; video held for review.")
+    if not report.get("passed_quality_gate") and not (report.get("provider_unavailable") and allow_provider_outage):
+        raise RuntimeError("VLM quality gate did not pass; production publishing is blocked.")
+
 def auto_produce(
     topic: str = None,
     arxiv: str = None,
@@ -567,17 +576,13 @@ def auto_produce(
             "ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH", "false"
         ).lower() in {"1", "true", "yes"}
 
-        if audit_report.get("passed_quality_gate"):
+        enforce_visual_quality_for_publication(audit_report, require_vlm_qa, allow_vlm_provider_outage)
+        if audit_report.get("provider_unavailable"):
+            print("   ⚠️ VLM provider unavailable; visual semantics were not reviewed.")
+        elif audit_report.get("passed_quality_gate"):
             print("   ✅ VLM Critic Quality Gate: PASSED (Broadcast Quality)")
-        elif audit_report.get("provider_unavailable") and allow_vlm_provider_outage:
-            print(
-                "   ⚠️ VLM provider unavailable; deterministic render checks passed. "
-                "Continuing because ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH=true."
-            )
         else:
             print("   ℹ️ VLM Critic Quality Gate: Best-effort self-healing completed.")
-            if require_vlm_qa:
-                raise RuntimeError("VLM quality gate did not pass; production publishing is blocked.")
     except Exception as e:
         import traceback
         print(f"   ⚠️ VLM Critic Audit bypassed: {e}")

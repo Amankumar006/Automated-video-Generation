@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pipeline.auto_produce import auto_produce, enforce_script_quality_for_publication, reject_known_fabricated_defaults
+from pipeline.auto_produce import auto_produce, enforce_script_quality_for_publication, enforce_visual_quality_for_publication, reject_known_fabricated_defaults
 from pipeline.llm_router import enforce_script_schema
 from pipeline.visual_director import VisualDirector
 from pipeline.benchmark_extractor import BenchmarkExtractor
@@ -69,3 +69,17 @@ def test_visual_director_replaces_unbacked_race_blueprint():
 def test_legacy_renderer_cannot_publish_unaudited_defaults(destination):
     with pytest.raises(RuntimeError, match="Legacy scenes"):
         auto_produce(topic="Example", legacy_engine=True, **{destination: True})
+
+
+def test_unavailable_vision_cannot_pass_a_required_publication_gate():
+    # A contradictory "pass" must not hide the fact that no model inspected it.
+    report = {"provider_unavailable": True, "passed_quality_gate": True}
+    with pytest.raises(RuntimeError, match="held for review"):
+        enforce_visual_quality_for_publication(report, required=True, allow_provider_outage=False)
+    enforce_visual_quality_for_publication(report, required=False, allow_provider_outage=False)
+
+
+def test_visual_quality_gate_requires_a_real_pass():
+    with pytest.raises(RuntimeError, match="did not pass"):
+        enforce_visual_quality_for_publication({"passed_quality_gate": False}, required=True, allow_provider_outage=False)
+    enforce_visual_quality_for_publication({"passed_quality_gate": True, "provider_unavailable": False}, required=True, allow_provider_outage=False)

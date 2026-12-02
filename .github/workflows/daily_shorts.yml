@@ -237,7 +237,7 @@ jobs:
             'PHONON_TTS_TIMEOUT_SECONDS=180' \
             'FAIL_ON_TTS_PROVIDER_FALLBACK=true' \
             'REQUIRE_VLM_QA=true' \
-            'ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH=true' \
+            'ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH=false' \
             'FAIL_ON_PUBLISH_ERROR=true' \
             'VLM_CRITIC_TIMEOUT_SECONDS=45' \
             'VLM_CRITIC_BATCH_TIMEOUT_SECONDS=300' \
@@ -305,7 +305,7 @@ jobs:
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           PYTHONUNBUFFERED: "1"
           REQUIRE_VLM_QA: "true"
-          ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH: "true"
+          ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH: "false"
           FAIL_ON_PUBLISH_ERROR: "true"
           VLM_CRITIC_TIMEOUT_SECONDS: "45"
           VLM_CRITIC_BATCH_TIMEOUT_SECONDS: "300"
@@ -390,6 +390,17 @@ jobs:
           else
             python3 pipeline/daily_shorts_daemon.py --run-now --count "$COUNT" --privacy "$PRIVACY" --quality "$QUALITY" "${EXTRA_ARGS[@]}"
           fi
+
+      - name: Save rendered video for review after failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: held-video-review-${{ github.run_id }}
+          if-no-files-found: ignore
+          retention-days: 7
+          path: |
+            final_*.mp4
+            frames_*/beat_*.png
 
       - name: Upload Daily Production State
         if: always()
