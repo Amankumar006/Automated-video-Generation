@@ -27,7 +27,7 @@ with warnings.catch_warnings():
         genai = None
 
 from pipeline.json_utils import robust_json_loads
-from pipeline.arxiv_fetcher import fetch_arxiv_paper
+from pipeline.arxiv_fetcher import fetch_arxiv_paper, canonical_arxiv_url
 from scripts.generate_math_svgs import render_math_to_svg
 from pipeline.ollama_client import OllamaClient
 
@@ -312,7 +312,7 @@ def generate_script(
             if source_name:
                 spec["source_provider"] = str(source_name)
                 spec.setdefault("metadata", {})["source_provider"] = str(source_name)
-        elif arxiv_meta and isinstance(arxiv_meta, dict):
+        if arxiv_meta and isinstance(arxiv_meta, dict):
             # Legacy callers may not provide a strategy brief, but still have
             # authoritative source metadata available.
             source_url = (
@@ -321,9 +321,12 @@ def generate_script(
                 or arxiv_meta.get("official_url")
                 or arxiv_meta.get("url")
             )
-            if isinstance(source_url, str) and source_url.strip():
-                spec["source_url"] = source_url.strip()
-                spec["canonical_url"] = source_url.strip()
+            if not spec.get("source_url"):
+                if not isinstance(source_url, str) or not source_url.strip().startswith(("https://", "http://")):
+                    source_url = canonical_arxiv_url(arxiv_meta.get("arxiv_id") or arxiv_meta.get("id"))
+                if source_url:
+                    spec["source_url"] = source_url.strip()
+                    spec["canonical_url"] = source_url.strip()
             source_name = arxiv_meta.get("source_provider") or arxiv_meta.get("provider") or arxiv_meta.get("source")
             if source_name:
                 spec["source_provider"] = str(source_name)

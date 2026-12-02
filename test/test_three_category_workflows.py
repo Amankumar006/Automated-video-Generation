@@ -223,6 +223,36 @@ def test_developer_perks_engine_dollar_extraction():
     assert "$2,500" in engine._extract_dollar_value("GitHub Student Developer Pack ($2500+ value)", {})
 
 
+def test_strategy_without_url_preserves_source_metadata(monkeypatch):
+    from pipeline.script_generator import generate_script
+    from pipeline.tech_news_script_engine import tech_news_script_engine
+
+    monkeypatch.setattr(tech_news_script_engine, "generate_news_script", lambda **kwargs: {
+        "id": "news_example", "title": "Example", "category": "tech_news", "beats": []
+    })
+    result = generate_script(
+        "Example", category="tech_news", persist=False, extract_figures=False,
+        editorial_brief={"audience_profile": "developer"},
+        arxiv_meta={"url": "https://example.com/source"},
+    )
+    assert result["source_url"] == "https://example.com/source"
+
+
+def test_strategy_without_url_uses_valid_arxiv_identifier(monkeypatch):
+    from pipeline.script_generator import generate_script
+    from pipeline.tech_news_script_engine import tech_news_script_engine
+
+    monkeypatch.setattr(tech_news_script_engine, "generate_news_script", lambda **kwargs: {
+        "id": "news_example", "title": "Example", "category": "tech_news", "beats": []
+    })
+    result = generate_script(
+        "Example", category="tech_news", persist=False, extract_figures=False,
+        editorial_brief={"audience_profile": "developer"},
+        arxiv_meta={"arxiv_id": "2612.02442"},
+    )
+    assert result["source_url"] == "https://arxiv.org/abs/2612.02442"
+
+
 # -------------------------------------------------------------------------
 # 3. Category Routing Tests
 # -------------------------------------------------------------------------
