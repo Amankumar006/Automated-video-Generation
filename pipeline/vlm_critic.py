@@ -183,7 +183,7 @@ class VLMCritic:
         primary_failed = False
 
         # 1. Primary: Gemini Vision (check QuotaHealthTracker first)
-        if not quota_tracker.is_healthy("gemini_vision") or not quota_tracker.is_healthy("gemini"):
+        if not quota_tracker.is_healthy("gemini_vision"):
             print("⏩ [VLMCritic] Gemini Vision is marked EXHAUSTED in QuotaTracker. Skipping directly to Ollama Vision.")
             primary_failed = True
         elif not self.api_key or genai is None:
@@ -218,15 +218,18 @@ class VLMCritic:
                         print(f"⏱️ [VLMCritic] Gemini Vision timed out after {self.request_timeout_seconds:.0f}s; using fallback.")
                         break
                     if is_quota_error(e) or "resourceexhausted" in err_msg.lower() or "429" in err_msg:
+                        # Daily model quotas can differ; a model-scoped 429 does
+                        # not establish that every configured vision model is out.
+                        if "model:" in err_msg.lower() or "quota_dimensions" in err_msg.lower():
+                            print(f"⚠️ [VLMCritic] Model-specific quota exhausted on '{model_cand}'; trying the next vision model.")
+                            continue
                         quota_tracker.record_exhausted("gemini_vision", f"Quota error on {model_cand}: {err_msg}")
-                        quota_tracker.record_exhausted("gemini", f"Quota error on {model_cand}: {err_msg}")
                         print(f"🚫 [VLMCritic] Gemini Vision quota exhausted on '{model_cand}'. Breaking to Ollama Cloud Vision...")
                         break
                     continue
 
             if data is None and primary_failed:
                 quota_tracker.record_exhausted("gemini_vision", f"All Gemini Vision models failed: {last_error}")
-                quota_tracker.record_exhausted("gemini", f"All Gemini Vision models failed: {last_error}")
 
         # 2. Secondary: Ollama Cloud Vision (gemma4:31b:cloud)
         if data is None:

@@ -353,6 +353,53 @@ def test_vlm_critic_gemini_vision_429_failover_produces_patches():
 
         # 3. Quota tracker state
         assert quota_tracker.is_exhausted("gemini_vision") is True
+        assert quota_tracker.is_healthy("gemini") is True
+
+
+def test_vlm_critic_attempts_vision_when_text_is_exhausted(tmp_path):
+    from PIL import Image
+
+    image = tmp_path / "frame.png"
+    Image.new("RGB", (20, 20)).save(image)
+    quota_tracker.record_exhausted("gemini", "text quota exceeded")
+    with patch.dict(os.environ, {"GEMINI_API_KEY": "test_key"}), \
+         patch("pipeline.vlm_critic.genai") as mock_genai:
+        critic = VLMCritic()
+        mock_genai.GenerativeModel.return_value.generate_content.return_value.text = json.dumps({
+            "overall_score": 9, "passed": True, "semantic_alignment_score": 9,
+            "chalkboard_compliance_score": 9, "safe_zone_score": 9,
+            "pedagogical_clarity_score": 9, "primary_observation": "Inspected",
+            "detected_entities": [], "suggested_patches": [],
+        })
+        report = critic.audit_keyframe(str(image), {"title": "Test", "beats": [{"beat_id": 1}], "math_formulas": []}, 1)
+        assert mock_genai.GenerativeModel.called
+        assert report["inspection_status"] == "inspected"
+        assert quota_tracker.is_exhausted("gemini")
+
+
+def test_vlm_critic_tries_next_model_after_model_specific_quota(tmp_path):
+    from PIL import Image
+
+    image = tmp_path / "frame.png"
+    Image.new("RGB", (20, 20)).save(image)
+    with patch.dict(os.environ, {"GEMINI_API_KEY": "test_key"}), \
+         patch("pipeline.vlm_critic.MODEL_FALLBACKS", ["first", "second"]), \
+         patch("pipeline.vlm_critic.genai") as mock_genai:
+        critic = VLMCritic()
+        first, second = MagicMock(), MagicMock()
+        first.generate_content.side_effect = Exception("429 quota exceeded for model: first")
+        second.generate_content.return_value.text = json.dumps({
+            "overall_score": 9, "passed": True, "semantic_alignment_score": 9,
+            "chalkboard_compliance_score": 9, "safe_zone_score": 9,
+            "pedagogical_clarity_score": 9, "primary_observation": "Inspected",
+            "detected_entities": [], "suggested_patches": [],
+        })
+        mock_genai.GenerativeModel.side_effect = [first, second]
+        report = critic.audit_keyframe(str(image), {"title": "Test", "beats": [{"beat_id": 1}], "math_formulas": []}, 1)
+        assert mock_genai.GenerativeModel.call_count == 2
+        assert report["inspection_status"] == "inspected"
+        assert report["model_used"] == "second"
+        assert quota_tracker.is_healthy("gemini_vision")
 
 
 def test_vlm_critic_immediate_skip_when_vision_exhausted():
@@ -626,8 +673,8 @@ def test_voice_engine_pocket_direct_failure_does_not_mark_quota_exhausted(tmp_pa
             )
 
 
-def test_script_generation_gemini_exhaustion_syncs_gemini_vision():
-    """Verify that Gemini text 429 exhaustion also marks gemini_vision as exhausted in QuotaHealthTracker."""
+def test_script_generation_gemini_exhaustion_preserves_vision_health():
+    """A text quota failure must not prevent an independent vision attempt."""
     router = LLMRouter()
     import pipeline.script_generator as sg
 
@@ -645,7 +692,7 @@ def test_script_generation_gemini_exhaustion_syncs_gemini_vision():
         )
 
         assert quota_tracker.is_exhausted("gemini") is True
-        assert quota_tracker.is_exhausted("gemini_vision") is True
+        assert quota_tracker.is_healthy("gemini_vision") is True
 
 
 def test_groq_empty_choices_or_malformed_json_cascades_safely():
@@ -873,7 +920,7 @@ def test_vlm_critic_all_gemini_models_failing_syncs_quota_tracker():
         report = critic.audit_keyframe(str(test_image), dummy_spec, beat_id=1)
         assert report["overall_score"] > 0
         assert quota_tracker.is_exhausted("gemini_vision") is True
-        assert quota_tracker.is_exhausted("gemini") is True
+        assert quota_tracker.is_healthy("gemini") is True
 
     # Call 2: Must skip Gemini Vision immediately without calling GenerativeModel
     with patch("google.generativeai.GenerativeModel") as mock_model_cls2:

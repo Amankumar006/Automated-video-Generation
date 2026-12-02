@@ -795,7 +795,6 @@ class LLMRouter:
                     parsed = robust_json_loads(sanitized)
                     if parsed:
                         quota_tracker.record_success("gemini")
-                        quota_tracker.record_success("gemini_vision")
                         logger.info(f"✅ [LLMRouter] Gemini script generation succeeded via '{model_name}'")
                         return parsed
             except Exception as e:
@@ -816,7 +815,6 @@ class LLMRouter:
                     continue
                 elif is_quota_error(e) or "resourceexhausted" in msg_lower or "429" in err_msg:
                     quota_tracker.record_exhausted("gemini", f"Quota error on {model_name}: {err_msg}")
-                    quota_tracker.record_exhausted("gemini_vision", f"Quota error on {model_name}: {err_msg}")
                     logger.warning(f"🚫 [LLMRouter] Gemini quota exhausted on '{model_name}'. Breaking Gemini cascade.")
                     break
                 else:
@@ -824,7 +822,6 @@ class LLMRouter:
 
         # If all Gemini models failed or were exhausted in this attempt, mark exhausted
         quota_tracker.record_exhausted("gemini", "All Gemini models failed or exhausted")
-        quota_tracker.record_exhausted("gemini_vision", "All Gemini models failed or exhausted")
         return None
 
     def call_groq(self, prompt: str) -> Optional[Dict[str, Any]]:
@@ -1128,7 +1125,6 @@ class LLMRouter:
                 )
                 if resp and resp.text:
                     quota_tracker.record_success("gemini")
-                    quota_tracker.record_success("gemini_vision")
                     logger.info(f"✅ [LLMRouter] Gemini text generation succeeded via '{model_name}'")
                     return resp.text.strip()
             except Exception as e:
@@ -1158,7 +1154,6 @@ class LLMRouter:
                     continue
 
         quota_tracker.record_exhausted("gemini", "All Gemini models failed or exhausted")
-        quota_tracker.record_exhausted("gemini_vision", "All Gemini models failed or exhausted")
         return None
 
     def call_groq_text(
