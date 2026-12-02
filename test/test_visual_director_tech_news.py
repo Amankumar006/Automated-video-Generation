@@ -56,7 +56,7 @@ def test_tech_news_beats_use_distinct_mechanism_blueprints():
         "pipeline_stages",
         "comparison_side_by_side",
         "layer_stack",
-        "horizontal_race_bars",
+        "tree_hierarchy",
         "catalog_routing",
     ]
     assert len(layouts) == len(set(layouts))

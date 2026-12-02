@@ -27,7 +27,7 @@ with warnings.catch_warnings():
         genai = None
 
 from pipeline.json_utils import robust_json_loads
-from pipeline.arxiv_fetcher import fetch_arxiv_paper
+from pipeline.arxiv_fetcher import fetch_arxiv_paper, canonical_arxiv_url
 from scripts.generate_math_svgs import render_math_to_svg
 from pipeline.ollama_client import OllamaClient
 
@@ -108,14 +108,9 @@ Highlight Words Rules:
   * Gold (key metrics/numbers/shared): "#F59E0B"
   * White (standard bold emphasis): "#FFFFFF"
 
-DEDICATED 5-BEAT MATHEMATICAL FORMULAS (STRICT REQUIREMENT):
-- You MUST provide EXACTLY 5 distinct, beat-tailored mathematical formulas in `math_formulas` (one for each beat from Beat 1 to Beat 5).
-- NEVER reuse or repeat a formula. Every beat must have its own fresh equation directly matching the spoken narrative:
-  * Formula 0 (Beat 1): Foundational scale / dimensionality / hypothesis (e.g. '$d_{\\mathrm{model}} = 4096 \\to d_{\\mathrm{SAE}} = 32{,}768$' or '$N = 671 \\times 10^9$').
-  * Formula 1 (Beat 2): The Bottleneck / Superposition / Complexity equation (e.g. '$\\mathbf{x} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$' or '$\\mathcal{O}(N^2)$').
-  * Formula 2 (Beat 3): The Architectural Decomposition / Dictionary / Projection equation (e.g. '$\\mathbf{f}(x) = \\mathrm{ReLU}(\\mathbf{W}_e x + b_e)$' or '$W \\to \\{E_1, \\dots, E_{256}\\}$').
-  * Formula 3 (Beat 4): The Operational Mechanism / Gating / Latent Partition equation (e.g. '$\\mathcal{C}_{\\mathrm{POS}} = \\{k \\mid f_k(x) > \\tau\\}$' or '$\\mathrm{Top8}(\\sigma(W_g x))$').
-  * Formula 4 (Beat 5): The Quantitative Proof / Metric / Accuracy equation (e.g. '$\\mathrm{Accuracy}_{\\mathrm{POS}} = 98.2\\%$' or '$94.5\\% \\text{ Compute Saved}$').
+SOURCE-GROUNDED FORMULAS:
+- Include formulas only when directly relevant and supported by the supplied source.
+- Use an empty `math_formulas` list when none are supported. Never invent numbers or copy illustrative examples as facts.
 - Compatibility constraint: Use valid Matplotlib math mode (wrapped in $). Use `\\mathrm{...}` for words (do NOT use `\\text{...}` inside math). DO NOT use `\\underbrace`, `\\overbrace`, or undefined packages.
 - For each formula, provide 1 to 2 `term_annotations` explaining the variables (e.g. `[{"term": "f(x)", "label": "Sparse Latents"}, {"term": "W_e", "label": "32k Dictionary"}]`).
 
@@ -317,7 +312,7 @@ def generate_script(
             if source_name:
                 spec["source_provider"] = str(source_name)
                 spec.setdefault("metadata", {})["source_provider"] = str(source_name)
-        elif arxiv_meta and isinstance(arxiv_meta, dict):
+        if arxiv_meta and isinstance(arxiv_meta, dict):
             # Legacy callers may not provide a strategy brief, but still have
             # authoritative source metadata available.
             source_url = (
@@ -326,9 +321,12 @@ def generate_script(
                 or arxiv_meta.get("official_url")
                 or arxiv_meta.get("url")
             )
-            if isinstance(source_url, str) and source_url.strip():
-                spec["source_url"] = source_url.strip()
-                spec["canonical_url"] = source_url.strip()
+            if not spec.get("source_url"):
+                if not isinstance(source_url, str) or not source_url.strip().startswith(("https://", "http://")):
+                    source_url = canonical_arxiv_url(arxiv_meta.get("arxiv_id") or arxiv_meta.get("id"))
+                if source_url:
+                    spec["source_url"] = source_url.strip()
+                    spec["canonical_url"] = source_url.strip()
             source_name = arxiv_meta.get("source_provider") or arxiv_meta.get("provider") or arxiv_meta.get("source")
             if source_name:
                 spec["source_provider"] = str(source_name)
@@ -429,59 +427,7 @@ Generate the complete JSON specification strictly adhering to this structure:
       }}
     }}
   ],
-  "math_formulas": [
-    {{
-      "beat_id": 1,
-      "latex": "$LaTeX formula for Beat 1$",
-      "filename": "slug_beat1_scale.svg",
-      "fontsize": 24,
-      "color": "#38BDF8",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}},
-        {{"term": "variable_2", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 2,
-      "latex": "$LaTeX formula for Beat 2$",
-      "filename": "slug_beat2_bottleneck.svg",
-      "fontsize": 24,
-      "color": "#EF4444",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 3,
-      "latex": "$LaTeX formula for Beat 3$",
-      "filename": "slug_beat3_architecture.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 4,
-      "latex": "$LaTeX formula for Beat 4$",
-      "filename": "slug_beat4_mechanism.svg",
-      "fontsize": 24,
-      "color": "#F59E0B",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }},
-    {{
-      "beat_id": 5,
-      "latex": "$LaTeX formula for Beat 5$",
-      "filename": "slug_beat5_payoff.svg",
-      "fontsize": 24,
-      "color": "#34D399",
-      "term_annotations": [
-        {{"term": "variable_1", "label": "Short Explanation"}}
-      ]
-    }}
-  ],
+  "math_formulas": [],
   "sfx_cues": [
     {{ "timestamp": 0.8, "sound_type": "sub_impact", "volume": 0.45 }},
     {{ "timestamp": 5.2, "sound_type": "whoosh", "volume": 0.35 }},
@@ -534,40 +480,16 @@ Generate the complete JSON specification strictly adhering to this structure:
     "payoff_stat": "Hero stat for Beat 5 (e.g. 95%, 10x, 94.5%)",
     "payoff_label": "Uppercase label for Beat 5 (e.g. SUCCESS RATE, SPEEDUP)",
     "payoff_sub": "Subtext for Beat 5 (e.g. Outperforming Traditional Hand-Crafted Models)",
-    "payoff_hero_stat": 98.2,
+    "payoff_hero_stat": null,
     "payoff_hero_label": "Sparse SAE Latents",
-    "payoff_base_stat": 41.5,
+    "payoff_base_stat": null,
     "payoff_base_label": "Dense Baseline",
-    "payoff_delta_badge": "⚡ +56.7% SYNTACTIC RECOVERY GAIN",
+    "payoff_delta_badge": "Only if supported by source; otherwise omit",
     "challenger": "Challenger Name (for benchmark_news)",
     "incumbent": "Incumbent Name (for benchmark_news)"
   }},
-  "benchmark_comparison": {{
-    "title": "BENCHMARK SHOWDOWN: PRIMARY METRIC",
-    "metric_name": "Throughput or Accuracy",
-    "unit": "TFLOPS | % | tok/s | ms",
-    "contestants": [
-      {{"name": "Our Model", "value": 1180.0, "display_val": "1,180 TFLOPS", "is_hero": true, "color": "#10B981"}},
-      {{"name": "Incumbent SOTA", "value": 660.0, "display_val": "660 TFLOPS", "is_hero": false, "color": "#38BDF8"}},
-      {{"name": "Alternative Baselines", "value": 610.0, "display_val": "610 TFLOPS", "is_hero": false, "color": "#A855F7"}},
-      {{"name": "Standard PyTorch", "value": 240.0, "display_val": "240 TFLOPS", "is_hero": false, "color": "#EF4444"}}
-    ],
-    "delta_badge": "⚡ +78.8% SOTA EFFICIENCY GAIN",
-    "radar_axes": ["Throughput", "VRAM Efficiency", "Accuracy", "Context Length", "Cost Efficiency"]
-  }},
-  "code_snippet": {{
-    "filename": "core_kernel.py",
-    "language": "python",
-    "lines": [
-      "def execute_step(tensor_in):",
-      "    node = self.root_cache",
-      "    out = fused_forward_pass(tensor_in)",
-      "    return synchronize(node, out)"
-    ],
-    "highlight_lines": [2, 3],
-    "trace_register": "⚡ FUSED HARDWARE KERNEL EXECUTION",
-    "explanation": "Zero memory-copy hardware acceleration"
-  }}
+  "benchmark_comparison": null,
+  "code_snippet": null
 }}
 """
 

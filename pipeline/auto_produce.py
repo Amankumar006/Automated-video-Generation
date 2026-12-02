@@ -28,6 +28,34 @@ from pipeline.script_generator import generate_script
 from pipeline.audio_synthesizer import synthesize_audio_for_spec
 from pipeline.run_pipeline import render_scene, mux_final_short, extract_frames, CATEGORY_SCENE_MAP
 
+def enforce_script_quality_for_publication(report, publishing: bool) -> None:
+    """Prevent a rejected narration from being sent to a publication target."""
+    if publishing and not report.passed:
+        raise RuntimeError(f"Script quality gate failed: {report.summary_verdict}")
+
+def reject_known_fabricated_defaults(spec: Dict[str, Any], publishing: bool) -> None:
+    """Catch historic synthetic hardware examples in already-saved templates."""
+    if not publishing:
+        return
+    comparison = spec.get("benchmark_comparison") or {}
+    if isinstance(comparison, dict):
+        values = {str(c.get("value")).removesuffix(".0") for c in comparison.get("contestants", []) if isinstance(c, dict)}
+        if {"1180", "450"}.issubset(values) and "2.6x" in str(comparison.get("delta_badge", "")).lower():
+            raise RuntimeError("Publication blocked: template contains a known fabricated benchmark example")
+    for formula in spec.get("math_formulas") or []:
+        latex = str(formula.get("latex", "")) if isinstance(formula, dict) else ""
+        if r"\mathrm{Throughput}_{\mathrm{SOTA}}" in latex and "2.5" in latex and r"\times" in latex:
+            raise RuntimeError("Publication blocked: template contains a known fabricated throughput formula")
+
+def enforce_visual_quality_for_publication(report: Dict[str, Any], required: bool, allow_provider_outage: bool) -> None:
+    """An unavailable visual reviewer cannot certify a production video."""
+    if not required:
+        return
+    if report.get("provider_unavailable") and not allow_provider_outage:
+        raise RuntimeError("Visual review unavailable; video held for review.")
+    if not report.get("passed_quality_gate") and not (report.get("provider_unavailable") and allow_provider_outage):
+        raise RuntimeError("VLM quality gate did not pass; production publishing is blocked.")
+
 def auto_produce(
     topic: str = None,
     arxiv: str = None,
@@ -52,6 +80,8 @@ def auto_produce(
     visual_mode: Optional[str] = None
 ) -> str:
 
+    if legacy_engine and (publish or publish_instagram or publish_x or publish_linkedin):
+        raise RuntimeError("Legacy scenes contain unaudited fallback claims and cannot be published")
 
     if language in ("both", "all", "dual"):
         print("\n=======================================================")
@@ -273,10 +303,14 @@ def auto_produce(
     from pipeline.script_critic import ScriptCritic
     script_critic = ScriptCritic()
     script_report = script_critic.evaluate_script(spec, use_llm=False)
+    reject_known_fabricated_defaults(spec, publish or publish_instagram or publish_x or publish_linkedin)
     print(f"   📊 Pedagogical Score: {script_report.overall_score}/10 | Audience Level: Grade {script_report.grade_level} | Reading Ease: {script_report.reading_ease}/100")
     print(f"   💡 Everyday Analogies Found: {script_report.total_analogies} | Heavy Academic Jargon: {script_report.total_critical_jargon}")
     if not script_report.passed:
         print(f"   ⚠️ Script Warning: {script_report.summary_verdict}")
+        enforce_script_quality_for_publication(
+            script_report, publish or publish_instagram or publish_x or publish_linkedin
+        )
     else:
         print(f"   ✅ Script Quality Gate Passed: Conversational, accessible, and grounded in everyday examples.")
 
@@ -542,17 +576,13 @@ def auto_produce(
             "ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH", "false"
         ).lower() in {"1", "true", "yes"}
 
-        if audit_report.get("passed_quality_gate"):
+        enforce_visual_quality_for_publication(audit_report, require_vlm_qa, allow_vlm_provider_outage)
+        if audit_report.get("provider_unavailable"):
+            print("   ⚠️ VLM provider unavailable; visual semantics were not reviewed.")
+        elif audit_report.get("passed_quality_gate"):
             print("   ✅ VLM Critic Quality Gate: PASSED (Broadcast Quality)")
-        elif audit_report.get("provider_unavailable") and allow_vlm_provider_outage:
-            print(
-                "   ⚠️ VLM provider unavailable; deterministic render checks passed. "
-                "Continuing because ALLOW_VLM_PROVIDER_OUTAGE_PUBLISH=true."
-            )
         else:
             print("   ℹ️ VLM Critic Quality Gate: Best-effort self-healing completed.")
-            if require_vlm_qa:
-                raise RuntimeError("VLM quality gate did not pass; production publishing is blocked.")
     except Exception as e:
         import traceback
         print(f"   ⚠️ VLM Critic Audit bypassed: {e}")

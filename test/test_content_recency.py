@@ -223,7 +223,7 @@ def test_batch_digest_filters_out_stale_papers():
             "id": "2609.40362",
             "title": "Fresh September 2026 Breakthrough",
             "abstract": "Novel KV cache compression.",
-            "published_at": "2026-09-18",
+            "published_at": (datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=20)).isoformat(),
             "authors": ["Alice", "Bob"]
         },
         {
@@ -299,7 +299,7 @@ def test_is_candidate_eligible_for_production_rejects_stale_entries():
         "source": "official_blogs",
         "published_date": "2025-01-31"
     }
-    assert is_candidate_eligible_for_production(stale_blog, max_age_days=45) is False
+    assert is_candidate_eligible_for_production(stale_blog, max_age_days=45, reference_date=REF_DATE) is False
 
     # Fresh blog
     fresh_blog = {
@@ -308,7 +308,7 @@ def test_is_candidate_eligible_for_production_rejects_stale_entries():
         "source": "official_blogs",
         "published_date": "2026-10-07"
     }
-    assert is_candidate_eligible_for_production(fresh_blog, max_age_days=45) is True
+    assert is_candidate_eligible_for_production(fresh_blog, max_age_days=45, reference_date=REF_DATE) is True
 
     # Stale arXiv paper
     stale_arxiv = {
@@ -317,4 +317,4 @@ def test_is_candidate_eligible_for_production_rejects_stale_entries():
         "source": "arxiv",
         "published_at": "2024-07-15"
     }
-    assert is_candidate_eligible_for_production(stale_arxiv, max_age_days=45) is False
+    assert is_candidate_eligible_for_production(stale_arxiv, max_age_days=45, reference_date=REF_DATE) is False
