@@ -633,7 +633,7 @@ class ScriptDrivenScene(MovingCameraScene):
                     motif_params.update(visual_blueprint["params"])
 
             # Auto-enrich benchmark layouts with paper's empirical ground truth
-            bm = self.spec.get("benchmark_comparison", {})
+            bm = self.spec.get("benchmark_comparison") or {}
             curr_layout = motif_params.get("layout")
             if curr_layout in ["horizontal_race_bars", "benchmark_race", "race_bars", "comparative_bars"]:
                 motif_params["layout"] = "horizontal_race_bars"
@@ -659,7 +659,7 @@ class ScriptDrivenScene(MovingCameraScene):
             if beat_id == 5:
                 # Beat 5 is the empirical victory / payoff beat.
                 # Always elevate generic placeholders or comparison cards to authentic benchmark race bars!
-                if not visual_blueprint or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None] or not motif_params.get("contestants"):
+                if bm.get("contestants") and (not visual_blueprint or curr_layout in ["comparative_bars", "benchmark_bars", "comparison_side_by_side", None] or not motif_params.get("contestants")):
                     from pipeline.benchmark_extractor import BenchmarkExtractor
                     b_comp = BenchmarkExtractor().extract_or_fallback(self.spec)
                     motif_type = "visual_composition"

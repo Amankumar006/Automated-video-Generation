@@ -203,6 +203,9 @@ def test_elevenlabs_synthesize_mock_success(mock_post):
     mock_resp = MagicMock()
     mock_resp.status_code = 200
     mock_resp.content = wav_bytes
+    # Binary audio must never be treated as an error message, even if its
+    # decoded bytes happen to match a quota pattern.
+    mock_resp.text = "429 quota exceeded"
     mock_resp.headers = {"character-cost": "25", "history-item-id": "hist_123"}
     mock_post.return_value = mock_resp
 

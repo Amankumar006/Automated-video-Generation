@@ -165,6 +165,13 @@ def test_visual_director_beat_5_showdown_assignment():
         "id": "deepseek_r1_benchmark",
         "title": "DeepSeek-R1 Shocks Frontier AI",
         "category": "benchmark_news",
+        "benchmark_comparison": {
+            "metric_name": "Example score", "unit": "%", "delta_badge": "Example",
+            "contestants": [
+                {"name": "Candidate", "value": 80, "display_val": "80%", "is_hero": True},
+                {"name": "Baseline", "value": 70, "display_val": "70%", "is_hero": False},
+            ],
+        },
         "beats": [
             {"beat_id": 1, "text": "The AI leaderboard just had its biggest upset.", "visual_focus": "Leaderboard upset"},
             {"beat_id": 2, "text": "Proprietary models held the monopoly.", "visual_focus": "Enterprise wall"},

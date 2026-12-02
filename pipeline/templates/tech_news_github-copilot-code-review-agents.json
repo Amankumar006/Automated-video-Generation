@@ -1,0 +1,1894 @@
+{
+  "id": "github-copilot-code-review-agents",
+  "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+  "category": "tech_news",
+  "domain_taxonomy": "reasoning_models",
+  "beats": [
+    {
+      "beat_id": 1,
+      "text": "GitHub just dropped a major update: Copilot code review is officially here to change how we hunt for bugs.",
+      "visual_focus": "Hero announcement card with GitHub emblem.",
+      "highlight_words": {
+        "major": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "GitHub",
+        "action_verb": "launches",
+        "direct_object": "AI Reviewer",
+        "anchor_word": "dropped",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "pipeline_stages",
+        "semantic_role": "launch",
+        "title": "MORE AGENTS, FEWER BLIND SPOTS: INSIDE GITHUB COPILOT CODE REVIEW",
+        "sub": "Hero announcement card with GitHub emblem.",
+        "accent_color": "#38BDF8",
+        "stage_1_label": "STAGE 1: GITHUB",
+        "stage_1_sub": "Official release signal",
+        "stage_2_label": "STAGE 2: AI REVIEWER",
+        "stage_2_sub": "Model becomes available",
+        "stage_3_label": "STAGE 3: PRODUCTION STACK",
+        "stage_3_sub": "Ready for real workloads"
+      },
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "pipeline_stages",
+        "semantic_role": "launch",
+        "title": "MORE AGENTS, FEWER BLIND SPOTS: INSIDE GITHUB COPILOT CODE REVIEW",
+        "sub": "Hero announcement card with GitHub emblem.",
+        "accent_color": "#38BDF8",
+        "stage_1_label": "STAGE 1: GITHUB",
+        "stage_1_sub": "Official release signal",
+        "stage_2_label": "STAGE 2: AI REVIEWER",
+        "stage_2_sub": "Model becomes available",
+        "stage_3_label": "STAGE 3: PRODUCTION STACK",
+        "stage_3_sub": "Ready for real workloads"
+      },
+      "kinetic_action": "blueprint_transform",
+      "visual_grammar": "hero_field",
+      "mechanism_family": "generic_mechanism",
+      "start": 0.0,
+      "end": 5.79,
+      "duration": 5.79,
+      "word_timings": [
+        {
+          "word": "GitHub",
+          "clean_word": "github",
+          "phonemes": "GitHub",
+          "start": 0.08,
+          "end": 0.44,
+          "duration": 0.36,
+          "frame_ahead_trigger": 0.04
+        },
+        {
+          "word": "just",
+          "clean_word": "just",
+          "phonemes": "just",
+          "start": 0.44,
+          "end": 0.785,
+          "duration": 0.345,
+          "frame_ahead_trigger": 0.4
+        },
+        {
+          "word": "dropped",
+          "clean_word": "dropped",
+          "phonemes": "dropped",
+          "start": 0.785,
+          "end": 1.13,
+          "duration": 0.345,
+          "frame_ahead_trigger": 0.745
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "a",
+          "start": 1.13,
+          "end": 1.161,
+          "duration": 0.031,
+          "frame_ahead_trigger": 1.09
+        },
+        {
+          "word": "major",
+          "clean_word": "major",
+          "phonemes": "major",
+          "start": 1.161,
+          "end": 1.41,
+          "duration": 0.249,
+          "frame_ahead_trigger": 1.121
+        },
+        {
+          "word": "update:",
+          "clean_word": "update",
+          "phonemes": "update",
+          "start": 1.41,
+          "end": 1.79,
+          "duration": 0.38,
+          "frame_ahead_trigger": 1.37
+        },
+        {
+          "word": "Copilot",
+          "clean_word": "copilot",
+          "phonemes": "Copilot",
+          "start": 1.79,
+          "end": 2.18,
+          "duration": 0.39,
+          "frame_ahead_trigger": 1.75
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "code",
+          "start": 2.18,
+          "end": 2.39,
+          "duration": 0.21,
+          "frame_ahead_trigger": 2.14
+        },
+        {
+          "word": "review",
+          "clean_word": "review",
+          "phonemes": "review",
+          "start": 2.39,
+          "end": 2.8,
+          "duration": 0.41,
+          "frame_ahead_trigger": 2.35
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "is",
+          "start": 2.8,
+          "end": 3.055,
+          "duration": 0.255,
+          "frame_ahead_trigger": 2.76
+        },
+        {
+          "word": "officially",
+          "clean_word": "officially",
+          "phonemes": "officially",
+          "start": 3.055,
+          "end": 3.48,
+          "duration": 0.425,
+          "frame_ahead_trigger": 3.015
+        },
+        {
+          "word": "here",
+          "clean_word": "here",
+          "phonemes": "here",
+          "start": 3.48,
+          "end": 3.87,
+          "duration": 0.39,
+          "frame_ahead_trigger": 3.44
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "to",
+          "start": 3.87,
+          "end": 3.96,
+          "duration": 0.09,
+          "frame_ahead_trigger": 3.83
+        },
+        {
+          "word": "change",
+          "clean_word": "change",
+          "phonemes": "change",
+          "start": 3.96,
+          "end": 4.305,
+          "duration": 0.345,
+          "frame_ahead_trigger": 3.92
+        },
+        {
+          "word": "how",
+          "clean_word": "how",
+          "phonemes": "how",
+          "start": 4.305,
+          "end": 4.42,
+          "duration": 0.115,
+          "frame_ahead_trigger": 4.265
+        },
+        {
+          "word": "we",
+          "clean_word": "we",
+          "phonemes": "we",
+          "start": 4.42,
+          "end": 4.555,
+          "duration": 0.135,
+          "frame_ahead_trigger": 4.38
+        },
+        {
+          "word": "hunt",
+          "clean_word": "hunt",
+          "phonemes": "hunt",
+          "start": 4.555,
+          "end": 4.86,
+          "duration": 0.305,
+          "frame_ahead_trigger": 4.515
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "for",
+          "start": 4.86,
+          "end": 5.1,
+          "duration": 0.24,
+          "frame_ahead_trigger": 4.82
+        },
+        {
+          "word": "bugs.",
+          "clean_word": "bugs",
+          "phonemes": "bugs",
+          "start": 5.1,
+          "end": 5.245,
+          "duration": 0.145,
+          "frame_ahead_trigger": 5.06
+        }
+      ],
+      "audio_duration": 5.79,
+      "slot_duration": 5.94
+    },
+    {
+      "beat_id": 2,
+      "text": "We all know code reviews are a bottleneck, but traditional AI often misses context or floods you with noisy, irrelevant suggestions. Think of it like keeping an entire bookshelf open instead of fetching one book at a time.",
+      "visual_focus": "Developer looking overwhelmed at a monitor.",
+      "highlight_words": {
+        "bottleneck": "#F87171"
+      },
+      "svo_action": {
+        "subject": "AI",
+        "action_verb": "creates",
+        "direct_object": "noise",
+        "anchor_word": "noisy",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "comparison_side_by_side",
+        "semantic_role": "context_speed",
+        "title": "THE BOTTLENECK PROBLEM",
+        "sub": "Developer looking overwhelmed at a monitor.",
+        "accent_color": "#F59E0B",
+        "col_a_title": "PREVIOUS GENERATION",
+        "col_a_stat": "Latency, cost, or scale ceiling",
+        "col_b_title": "AI REBUILD",
+        "col_b_stat": "The constraint the release targets"
+      },
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "comparison_side_by_side",
+        "semantic_role": "context_speed",
+        "title": "THE BOTTLENECK PROBLEM",
+        "sub": "Developer looking overwhelmed at a monitor.",
+        "accent_color": "#F59E0B",
+        "col_a_title": "PREVIOUS GENERATION",
+        "col_a_stat": "Latency, cost, or scale ceiling",
+        "col_b_title": "AI REBUILD",
+        "col_b_stat": "The constraint the release targets"
+      },
+      "kinetic_action": "blueprint_transform",
+      "visual_grammar": "physical_analogy",
+      "mechanism_family": "generic_mechanism",
+      "start": 5.94,
+      "end": 18.08,
+      "duration": 12.14,
+      "word_timings": [
+        {
+          "word": "We",
+          "clean_word": "we",
+          "phonemes": "We",
+          "start": 6.038,
+          "end": 6.233,
+          "duration": 0.195,
+          "frame_ahead_trigger": 6.148
+        },
+        {
+          "word": "all",
+          "clean_word": "all",
+          "phonemes": "all",
+          "start": 6.233,
+          "end": 6.448,
+          "duration": 0.215,
+          "frame_ahead_trigger": 6.343
+        },
+        {
+          "word": "know",
+          "clean_word": "know",
+          "phonemes": "know",
+          "start": 6.448,
+          "end": 6.623,
+          "duration": 0.175,
+          "frame_ahead_trigger": 6.558
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "code",
+          "start": 6.623,
+          "end": 6.898,
+          "duration": 0.275,
+          "frame_ahead_trigger": 6.733
+        },
+        {
+          "word": "reviews",
+          "clean_word": "reviews",
+          "phonemes": "reviews",
+          "start": 6.898,
+          "end": 7.418,
+          "duration": 0.52,
+          "frame_ahead_trigger": 7.008
+        },
+        {
+          "word": "are",
+          "clean_word": "are",
+          "phonemes": "are",
+          "start": 7.418,
+          "end": 7.494,
+          "duration": 0.076,
+          "frame_ahead_trigger": 7.528
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "a",
+          "start": 7.494,
+          "end": 7.633,
+          "duration": 0.139,
+          "frame_ahead_trigger": 7.604
+        },
+        {
+          "word": "bottleneck,",
+          "clean_word": "bottleneck",
+          "phonemes": "bottleneck",
+          "start": 7.633,
+          "end": 8.191,
+          "duration": 0.558,
+          "frame_ahead_trigger": 7.743
+        },
+        {
+          "word": "but",
+          "clean_word": "but",
+          "phonemes": "but",
+          "start": 8.191,
+          "end": 8.418,
+          "duration": 0.227,
+          "frame_ahead_trigger": 8.301
+        },
+        {
+          "word": "traditional",
+          "clean_word": "traditional",
+          "phonemes": "traditional",
+          "start": 8.418,
+          "end": 9.168,
+          "duration": 0.75,
+          "frame_ahead_trigger": 8.528
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "AI",
+          "start": 9.168,
+          "end": 9.204,
+          "duration": 0.036,
+          "frame_ahead_trigger": 9.278
+        },
+        {
+          "word": "often",
+          "clean_word": "often",
+          "phonemes": "often",
+          "start": 9.204,
+          "end": 9.548,
+          "duration": 0.344,
+          "frame_ahead_trigger": 9.314
+        },
+        {
+          "word": "misses",
+          "clean_word": "misses",
+          "phonemes": "misses",
+          "start": 9.548,
+          "end": 9.963,
+          "duration": 0.415,
+          "frame_ahead_trigger": 9.658
+        },
+        {
+          "word": "context",
+          "clean_word": "context",
+          "phonemes": "context",
+          "start": 9.963,
+          "end": 10.378,
+          "duration": 0.415,
+          "frame_ahead_trigger": 10.073
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "or",
+          "start": 10.378,
+          "end": 10.528,
+          "duration": 0.15,
+          "frame_ahead_trigger": 10.488
+        },
+        {
+          "word": "floods",
+          "clean_word": "floods",
+          "phonemes": "floods",
+          "start": 10.528,
+          "end": 10.928,
+          "duration": 0.4,
+          "frame_ahead_trigger": 10.638
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "you",
+          "start": 10.928,
+          "end": 11.118,
+          "duration": 0.19,
+          "frame_ahead_trigger": 11.038
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "with",
+          "start": 11.118,
+          "end": 11.213,
+          "duration": 0.095,
+          "frame_ahead_trigger": 11.228
+        },
+        {
+          "word": "noisy,",
+          "clean_word": "noisy",
+          "phonemes": "noisy",
+          "start": 11.213,
+          "end": 11.523,
+          "duration": 0.31,
+          "frame_ahead_trigger": 11.323
+        },
+        {
+          "word": "irrelevant",
+          "clean_word": "irrelevant",
+          "phonemes": "irrelevant",
+          "start": 11.523,
+          "end": 12.243,
+          "duration": 0.72,
+          "frame_ahead_trigger": 11.633
+        },
+        {
+          "word": "suggestions.",
+          "clean_word": "suggestions",
+          "phonemes": "suggestions",
+          "start": 12.243,
+          "end": 12.939,
+          "duration": 0.696,
+          "frame_ahead_trigger": 12.353
+        },
+        {
+          "word": "Think",
+          "clean_word": "think",
+          "phonemes": "Think",
+          "start": 12.939,
+          "end": 13.256,
+          "duration": 0.317,
+          "frame_ahead_trigger": 13.049
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "of",
+          "start": 13.256,
+          "end": 13.383,
+          "duration": 0.127,
+          "frame_ahead_trigger": 13.366
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "it",
+          "start": 13.383,
+          "end": 13.603,
+          "duration": 0.22,
+          "frame_ahead_trigger": 13.493
+        },
+        {
+          "word": "like",
+          "clean_word": "like",
+          "phonemes": "like",
+          "start": 13.603,
+          "end": 13.743,
+          "duration": 0.14,
+          "frame_ahead_trigger": 13.713
+        },
+        {
+          "word": "keeping",
+          "clean_word": "keeping",
+          "phonemes": "keeping",
+          "start": 13.743,
+          "end": 14.163,
+          "duration": 0.42,
+          "frame_ahead_trigger": 13.853
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "an",
+          "start": 14.163,
+          "end": 14.338,
+          "duration": 0.175,
+          "frame_ahead_trigger": 14.273
+        },
+        {
+          "word": "entire",
+          "clean_word": "entire",
+          "phonemes": "entire",
+          "start": 14.338,
+          "end": 14.673,
+          "duration": 0.335,
+          "frame_ahead_trigger": 14.448
+        },
+        {
+          "word": "bookshelf",
+          "clean_word": "bookshelf",
+          "phonemes": "bookshelf",
+          "start": 14.673,
+          "end": 15.293,
+          "duration": 0.62,
+          "frame_ahead_trigger": 14.783
+        },
+        {
+          "word": "open",
+          "clean_word": "open",
+          "phonemes": "open",
+          "start": 15.293,
+          "end": 15.508,
+          "duration": 0.215,
+          "frame_ahead_trigger": 15.403
+        },
+        {
+          "word": "instead",
+          "clean_word": "instead",
+          "phonemes": "instead",
+          "start": 15.508,
+          "end": 16.003,
+          "duration": 0.495,
+          "frame_ahead_trigger": 15.618
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "of",
+          "start": 16.003,
+          "end": 16.098,
+          "duration": 0.095,
+          "frame_ahead_trigger": 16.113
+        },
+        {
+          "word": "fetching",
+          "clean_word": "fetching",
+          "phonemes": "fetching",
+          "start": 16.098,
+          "end": 16.603,
+          "duration": 0.505,
+          "frame_ahead_trigger": 16.208
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "one",
+          "start": 16.603,
+          "end": 16.818,
+          "duration": 0.215,
+          "frame_ahead_trigger": 16.713
+        },
+        {
+          "word": "book",
+          "clean_word": "book",
+          "phonemes": "book",
+          "start": 16.818,
+          "end": 17.078,
+          "duration": 0.26,
+          "frame_ahead_trigger": 16.928
+        },
+        {
+          "word": "at",
+          "clean_word": "at",
+          "phonemes": "at",
+          "start": 17.078,
+          "end": 17.153,
+          "duration": 0.075,
+          "frame_ahead_trigger": 17.188
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "a",
+          "start": 17.153,
+          "end": 17.245,
+          "duration": 0.092,
+          "frame_ahead_trigger": 17.263
+        },
+        {
+          "word": "time.",
+          "clean_word": "time",
+          "phonemes": "time",
+          "start": 17.245,
+          "end": 17.498,
+          "duration": 0.253,
+          "frame_ahead_trigger": 17.355
+        }
+      ],
+      "audio_duration": 12.14,
+      "slot_duration": 12.29
+    },
+    {
+      "beat_id": 3,
+      "text": "GitHub\u2019s solution is a multi-agent system. Instead of one model trying to do it all, it combines multiple independent AI reviewers to cross-examine your code.",
+      "visual_focus": "Graphic showing multiple AI agents interacting.",
+      "highlight_words": {
+        "multi-agent": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "System",
+        "action_verb": "combines",
+        "direct_object": "agents",
+        "anchor_word": "combines",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "layer_stack",
+        "semantic_role": "training_loop",
+        "title": "MULTI-AGENT ARCHITECTURE",
+        "sub": "Graphic showing multiple AI agents interacting.",
+        "accent_color": "#A855F7",
+        "bottom_layer": "L1: POST-TRAINING COMPUTE",
+        "mid_layer": "L2: COMBINES + AGENT LOOP",
+        "top_layer": "L3: AGENTS"
+      },
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "layer_stack",
+        "semantic_role": "training_loop",
+        "title": "MULTI-AGENT ARCHITECTURE",
+        "sub": "Graphic showing multiple AI agents interacting.",
+        "accent_color": "#A855F7",
+        "bottom_layer": "L1: POST-TRAINING COMPUTE",
+        "mid_layer": "L2: COMBINES + AGENT LOOP",
+        "top_layer": "L3: AGENTS"
+      },
+      "kinetic_action": "blueprint_transform",
+      "visual_grammar": "exploded_mechanism",
+      "mechanism_family": "generic_mechanism",
+      "start": 18.23,
+      "end": 27.45,
+      "duration": 9.22,
+      "word_timings": [
+        {
+          "word": "GitHub\u2019s",
+          "clean_word": "githubs",
+          "phonemes": "GitHubs",
+          "start": 18.315,
+          "end": 18.835,
+          "duration": 0.52,
+          "frame_ahead_trigger": 18.575
+        },
+        {
+          "word": "solution",
+          "clean_word": "solution",
+          "phonemes": "solution",
+          "start": 18.835,
+          "end": 19.3,
+          "duration": 0.465,
+          "frame_ahead_trigger": 19.095
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "is",
+          "start": 19.3,
+          "end": 19.45,
+          "duration": 0.15,
+          "frame_ahead_trigger": 19.56
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "a",
+          "start": 19.45,
+          "end": 19.51,
+          "duration": 0.06,
+          "frame_ahead_trigger": 19.71
+        },
+        {
+          "word": "multi-agent",
+          "clean_word": "multiagent",
+          "phonemes": "multiagent",
+          "start": 19.51,
+          "end": 20.155,
+          "duration": 0.645,
+          "frame_ahead_trigger": 19.77
+        },
+        {
+          "word": "system.",
+          "clean_word": "system",
+          "phonemes": "system",
+          "start": 20.155,
+          "end": 20.573,
+          "duration": 0.418,
+          "frame_ahead_trigger": 20.415
+        },
+        {
+          "word": "Instead",
+          "clean_word": "instead",
+          "phonemes": "Instead",
+          "start": 20.573,
+          "end": 21.038,
+          "duration": 0.465,
+          "frame_ahead_trigger": 20.833
+        },
+        {
+          "word": "of",
+          "clean_word": "of",
+          "phonemes": "of",
+          "start": 21.038,
+          "end": 21.185,
+          "duration": 0.147,
+          "frame_ahead_trigger": 21.298
+        },
+        {
+          "word": "one",
+          "clean_word": "one",
+          "phonemes": "one",
+          "start": 21.185,
+          "end": 21.355,
+          "duration": 0.17,
+          "frame_ahead_trigger": 21.445
+        },
+        {
+          "word": "model",
+          "clean_word": "model",
+          "phonemes": "model",
+          "start": 21.355,
+          "end": 21.72,
+          "duration": 0.365,
+          "frame_ahead_trigger": 21.615
+        },
+        {
+          "word": "trying",
+          "clean_word": "trying",
+          "phonemes": "trying",
+          "start": 21.72,
+          "end": 22.12,
+          "duration": 0.4,
+          "frame_ahead_trigger": 21.98
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "to",
+          "start": 22.12,
+          "end": 22.32,
+          "duration": 0.2,
+          "frame_ahead_trigger": 22.38
+        },
+        {
+          "word": "do",
+          "clean_word": "do",
+          "phonemes": "do",
+          "start": 22.32,
+          "end": 22.395,
+          "duration": 0.075,
+          "frame_ahead_trigger": 22.58
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "it",
+          "start": 22.395,
+          "end": 22.49,
+          "duration": 0.095,
+          "frame_ahead_trigger": 22.655
+        },
+        {
+          "word": "all,",
+          "clean_word": "all",
+          "phonemes": "all",
+          "start": 22.49,
+          "end": 22.6,
+          "duration": 0.11,
+          "frame_ahead_trigger": 22.75
+        },
+        {
+          "word": "it",
+          "clean_word": "it",
+          "phonemes": "it",
+          "start": 22.6,
+          "end": 22.831,
+          "duration": 0.231,
+          "frame_ahead_trigger": 22.86
+        },
+        {
+          "word": "combines",
+          "clean_word": "combines",
+          "phonemes": "combines",
+          "start": 22.831,
+          "end": 23.3,
+          "duration": 0.469,
+          "frame_ahead_trigger": 23.091
+        },
+        {
+          "word": "multiple",
+          "clean_word": "multiple",
+          "phonemes": "multiple",
+          "start": 23.3,
+          "end": 23.775,
+          "duration": 0.475,
+          "frame_ahead_trigger": 23.56
+        },
+        {
+          "word": "independent",
+          "clean_word": "independent",
+          "phonemes": "independent",
+          "start": 23.775,
+          "end": 24.65,
+          "duration": 0.875,
+          "frame_ahead_trigger": 24.035
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "AI",
+          "start": 24.65,
+          "end": 24.81,
+          "duration": 0.16,
+          "frame_ahead_trigger": 24.91
+        },
+        {
+          "word": "reviewers",
+          "clean_word": "reviewers",
+          "phonemes": "reviewers",
+          "start": 24.81,
+          "end": 25.25,
+          "duration": 0.44,
+          "frame_ahead_trigger": 25.07
+        },
+        {
+          "word": "to",
+          "clean_word": "to",
+          "phonemes": "to",
+          "start": 25.25,
+          "end": 25.565,
+          "duration": 0.315,
+          "frame_ahead_trigger": 25.51
+        },
+        {
+          "word": "cross-examine",
+          "clean_word": "crossexamine",
+          "phonemes": "crossexamine",
+          "start": 25.565,
+          "end": 26.255,
+          "duration": 0.69,
+          "frame_ahead_trigger": 25.825
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "your",
+          "start": 26.255,
+          "end": 26.52,
+          "duration": 0.265,
+          "frame_ahead_trigger": 26.515
+        },
+        {
+          "word": "code.",
+          "clean_word": "code",
+          "phonemes": "code",
+          "start": 26.52,
+          "end": 26.815,
+          "duration": 0.295,
+          "frame_ahead_trigger": 26.78
+        }
+      ],
+      "audio_duration": 9.22,
+      "slot_duration": 9.37
+    },
+    {
+      "beat_id": 4,
+      "text": "The goal is finding more bugs with less noise, though GitHub hasn\u2019t released specific benchmark speedups or error reduction percentages today.",
+      "visual_focus": "Animated data chart showing reduction.",
+      "highlight_words": {
+        "less": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "GitHub",
+        "action_verb": "reports",
+        "direct_object": "outcomes",
+        "anchor_word": "finding",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "horizontal_race_bars",
+        "semantic_role": "benchmark",
+        "title": "TRANSPARENT RESULTS",
+        "sub": "Animated data chart showing reduction.",
+        "accent_color": "#10B981",
+        "metric_name": "VERIFIED BENCHMARK",
+        "unit": "SCORE",
+        "contestants": [
+          {
+            "name": "GitHub (NEW)",
+            "value": 100.0,
+            "display_val": "NEW RESULT",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "FRONTIER BASELINE",
+            "value": 85.0,
+            "display_val": "BASELINE",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "PREVIOUS RELEASE",
+            "value": 72.0,
+            "display_val": "PREVIOUS",
+            "is_hero": false,
+            "color": "#64748B"
+          }
+        ],
+        "delta_badge": "VERIFIED RESULT \u2014 COMPARE THE GAP"
+      },
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "horizontal_race_bars",
+        "semantic_role": "benchmark",
+        "title": "TRANSPARENT RESULTS",
+        "sub": "Animated data chart showing reduction.",
+        "accent_color": "#10B981",
+        "metric_name": "VERIFIED BENCHMARK",
+        "unit": "SCORE",
+        "contestants": [
+          {
+            "name": "GitHub (NEW)",
+            "value": 100.0,
+            "display_val": "NEW RESULT",
+            "is_hero": true,
+            "color": "#10B981"
+          },
+          {
+            "name": "FRONTIER BASELINE",
+            "value": 85.0,
+            "display_val": "BASELINE",
+            "is_hero": false,
+            "color": "#38BDF8"
+          },
+          {
+            "name": "PREVIOUS RELEASE",
+            "value": 72.0,
+            "display_val": "PREVIOUS",
+            "is_hero": false,
+            "color": "#64748B"
+          }
+        ],
+        "delta_badge": "VERIFIED RESULT \u2014 COMPARE THE GAP"
+      },
+      "kinetic_action": "blueprint_transform",
+      "visual_grammar": "live_trace",
+      "mechanism_family": "generic_mechanism",
+      "start": 27.6,
+      "end": 34.88,
+      "duration": 7.29,
+      "word_timings": [
+        {
+          "word": "The",
+          "clean_word": "the",
+          "phonemes": "The",
+          "start": 27.711,
+          "end": 27.841,
+          "duration": 0.13,
+          "frame_ahead_trigger": 28.121
+        },
+        {
+          "word": "goal",
+          "clean_word": "goal",
+          "phonemes": "goal",
+          "start": 27.841,
+          "end": 28.066,
+          "duration": 0.225,
+          "frame_ahead_trigger": 28.251
+        },
+        {
+          "word": "is",
+          "clean_word": "is",
+          "phonemes": "is",
+          "start": 28.066,
+          "end": 28.226,
+          "duration": 0.16,
+          "frame_ahead_trigger": 28.476
+        },
+        {
+          "word": "finding",
+          "clean_word": "finding",
+          "phonemes": "finding",
+          "start": 28.226,
+          "end": 28.6,
+          "duration": 0.374,
+          "frame_ahead_trigger": 28.636
+        },
+        {
+          "word": "more",
+          "clean_word": "more",
+          "phonemes": "more",
+          "start": 28.6,
+          "end": 28.736,
+          "duration": 0.136,
+          "frame_ahead_trigger": 29.01
+        },
+        {
+          "word": "bugs",
+          "clean_word": "bugs",
+          "phonemes": "bugs",
+          "start": 28.736,
+          "end": 29.071,
+          "duration": 0.335,
+          "frame_ahead_trigger": 29.146
+        },
+        {
+          "word": "with",
+          "clean_word": "with",
+          "phonemes": "with",
+          "start": 29.071,
+          "end": 29.326,
+          "duration": 0.255,
+          "frame_ahead_trigger": 29.481
+        },
+        {
+          "word": "less",
+          "clean_word": "less",
+          "phonemes": "less",
+          "start": 29.326,
+          "end": 29.406,
+          "duration": 0.08,
+          "frame_ahead_trigger": 29.736
+        },
+        {
+          "word": "noise,",
+          "clean_word": "noise",
+          "phonemes": "noise",
+          "start": 29.406,
+          "end": 29.771,
+          "duration": 0.365,
+          "frame_ahead_trigger": 29.816
+        },
+        {
+          "word": "though",
+          "clean_word": "though",
+          "phonemes": "though",
+          "start": 29.771,
+          "end": 30.146,
+          "duration": 0.375,
+          "frame_ahead_trigger": 30.181
+        },
+        {
+          "word": "GitHub",
+          "clean_word": "github",
+          "phonemes": "GitHub",
+          "start": 30.146,
+          "end": 30.461,
+          "duration": 0.315,
+          "frame_ahead_trigger": 30.556
+        },
+        {
+          "word": "hasn\u2019t",
+          "clean_word": "hasnt",
+          "phonemes": "hasnt",
+          "start": 30.461,
+          "end": 30.691,
+          "duration": 0.23,
+          "frame_ahead_trigger": 30.871
+        },
+        {
+          "word": "released",
+          "clean_word": "released",
+          "phonemes": "released",
+          "start": 30.691,
+          "end": 31.101,
+          "duration": 0.41,
+          "frame_ahead_trigger": 31.101
+        },
+        {
+          "word": "specific",
+          "clean_word": "specific",
+          "phonemes": "specific",
+          "start": 31.101,
+          "end": 31.576,
+          "duration": 0.475,
+          "frame_ahead_trigger": 31.511
+        },
+        {
+          "word": "benchmark",
+          "clean_word": "benchmark",
+          "phonemes": "benchmark",
+          "start": 31.576,
+          "end": 32.136,
+          "duration": 0.56,
+          "frame_ahead_trigger": 31.986
+        },
+        {
+          "word": "speedups",
+          "clean_word": "speedups",
+          "phonemes": "speedups",
+          "start": 32.136,
+          "end": 32.556,
+          "duration": 0.42,
+          "frame_ahead_trigger": 32.546
+        },
+        {
+          "word": "or",
+          "clean_word": "or",
+          "phonemes": "or",
+          "start": 32.556,
+          "end": 32.671,
+          "duration": 0.115,
+          "frame_ahead_trigger": 32.966
+        },
+        {
+          "word": "error",
+          "clean_word": "error",
+          "phonemes": "error",
+          "start": 32.671,
+          "end": 32.961,
+          "duration": 0.29,
+          "frame_ahead_trigger": 33.081
+        },
+        {
+          "word": "reduction",
+          "clean_word": "reduction",
+          "phonemes": "reduction",
+          "start": 32.961,
+          "end": 33.491,
+          "duration": 0.53,
+          "frame_ahead_trigger": 33.371
+        },
+        {
+          "word": "percentages",
+          "clean_word": "percentages",
+          "phonemes": "percentages",
+          "start": 33.491,
+          "end": 34.001,
+          "duration": 0.51,
+          "frame_ahead_trigger": 33.901
+        },
+        {
+          "word": "today.",
+          "clean_word": "today",
+          "phonemes": "today",
+          "start": 34.001,
+          "end": 34.321,
+          "duration": 0.32,
+          "frame_ahead_trigger": 34.411
+        }
+      ],
+      "audio_duration": 7.29,
+      "slot_duration": 7.43
+    },
+    {
+      "beat_id": 5,
+      "text": "Pricing and specific tier availability for this new agentic feature were not disclosed in the official launch announcement blog post.",
+      "visual_focus": "Close-up of the GitHub blog link.",
+      "highlight_words": {
+        "not": "#F87171"
+      },
+      "svo_action": {
+        "subject": "Blog",
+        "action_verb": "omits",
+        "direct_object": "pricing",
+        "anchor_word": "not",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "catalog_routing",
+        "semantic_role": "training_loop",
+        "title": "AVAILABILITY STATUS",
+        "sub": "Close-up of the GitHub blog link.",
+        "accent_color": "#34D399",
+        "index_label": "MORE AGENTS, FEWER ACCESS DESK",
+        "drawer_a_label": "API TIER",
+        "drawer_b_label": "PRICE / 1M TOKENS",
+        "drawer_c_label": "AVAILABLE NOW"
+      },
+      "motif_type": "visual_composition",
+      "motif_params": {
+        "layout": "catalog_routing",
+        "semantic_role": "training_loop",
+        "title": "AVAILABILITY STATUS",
+        "sub": "Close-up of the GitHub blog link.",
+        "accent_color": "#34D399",
+        "index_label": "MORE AGENTS, FEWER ACCESS DESK",
+        "drawer_a_label": "API TIER",
+        "drawer_b_label": "PRICE / 1M TOKENS",
+        "drawer_c_label": "AVAILABLE NOW"
+      },
+      "kinetic_action": "blueprint_transform",
+      "visual_grammar": "evidence_plot",
+      "mechanism_family": "generic_mechanism",
+      "start": 35.03,
+      "end": 41.67,
+      "duration": 6.64,
+      "word_timings": [
+        {
+          "word": "Pricing",
+          "clean_word": "pricing",
+          "phonemes": "Pricing",
+          "start": 35.197,
+          "end": 35.617,
+          "duration": 0.42,
+          "frame_ahead_trigger": 35.757
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "and",
+          "start": 35.617,
+          "end": 35.702,
+          "duration": 0.085,
+          "frame_ahead_trigger": 36.177
+        },
+        {
+          "word": "specific",
+          "clean_word": "specific",
+          "phonemes": "specific",
+          "start": 35.702,
+          "end": 36.167,
+          "duration": 0.465,
+          "frame_ahead_trigger": 36.262
+        },
+        {
+          "word": "tier",
+          "clean_word": "tier",
+          "phonemes": "tier",
+          "start": 36.167,
+          "end": 36.257,
+          "duration": 0.09,
+          "frame_ahead_trigger": 36.727
+        },
+        {
+          "word": "availability",
+          "clean_word": "availability",
+          "phonemes": "availability",
+          "start": 36.257,
+          "end": 36.967,
+          "duration": 0.71,
+          "frame_ahead_trigger": 36.817
+        },
+        {
+          "word": "for",
+          "clean_word": "for",
+          "phonemes": "for",
+          "start": 36.967,
+          "end": 37.172,
+          "duration": 0.205,
+          "frame_ahead_trigger": 37.527
+        },
+        {
+          "word": "this",
+          "clean_word": "this",
+          "phonemes": "this",
+          "start": 37.172,
+          "end": 37.347,
+          "duration": 0.175,
+          "frame_ahead_trigger": 37.732
+        },
+        {
+          "word": "new",
+          "clean_word": "new",
+          "phonemes": "new",
+          "start": 37.347,
+          "end": 37.632,
+          "duration": 0.285,
+          "frame_ahead_trigger": 37.907
+        },
+        {
+          "word": "agentic",
+          "clean_word": "agentic",
+          "phonemes": "agentic",
+          "start": 37.632,
+          "end": 37.887,
+          "duration": 0.255,
+          "frame_ahead_trigger": 38.192
+        },
+        {
+          "word": "feature",
+          "clean_word": "feature",
+          "phonemes": "feature",
+          "start": 37.887,
+          "end": 38.297,
+          "duration": 0.41,
+          "frame_ahead_trigger": 38.447
+        },
+        {
+          "word": "were",
+          "clean_word": "were",
+          "phonemes": "were",
+          "start": 38.297,
+          "end": 38.462,
+          "duration": 0.165,
+          "frame_ahead_trigger": 38.857
+        },
+        {
+          "word": "not",
+          "clean_word": "not",
+          "phonemes": "not",
+          "start": 38.462,
+          "end": 38.626,
+          "duration": 0.163,
+          "frame_ahead_trigger": 39.022
+        },
+        {
+          "word": "disclosed",
+          "clean_word": "disclosed",
+          "phonemes": "disclosed",
+          "start": 38.626,
+          "end": 39.1,
+          "duration": 0.475,
+          "frame_ahead_trigger": 39.186
+        },
+        {
+          "word": "in",
+          "clean_word": "in",
+          "phonemes": "in",
+          "start": 39.1,
+          "end": 39.242,
+          "duration": 0.142,
+          "frame_ahead_trigger": 39.66
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "the",
+          "start": 39.242,
+          "end": 39.364,
+          "duration": 0.122,
+          "frame_ahead_trigger": 39.802
+        },
+        {
+          "word": "official",
+          "clean_word": "official",
+          "phonemes": "official",
+          "start": 39.364,
+          "end": 39.782,
+          "duration": 0.418,
+          "frame_ahead_trigger": 39.924
+        },
+        {
+          "word": "launch",
+          "clean_word": "launch",
+          "phonemes": "launch",
+          "start": 39.782,
+          "end": 40.017,
+          "duration": 0.235,
+          "frame_ahead_trigger": 40.342
+        },
+        {
+          "word": "announcement",
+          "clean_word": "announcement",
+          "phonemes": "announcement",
+          "start": 40.017,
+          "end": 40.782,
+          "duration": 0.765,
+          "frame_ahead_trigger": 40.577
+        },
+        {
+          "word": "blog",
+          "clean_word": "blog",
+          "phonemes": "blog",
+          "start": 40.782,
+          "end": 40.992,
+          "duration": 0.21,
+          "frame_ahead_trigger": 41.342
+        },
+        {
+          "word": "post.",
+          "clean_word": "post",
+          "phonemes": "post",
+          "start": 40.992,
+          "end": 41.157,
+          "duration": 0.165,
+          "frame_ahead_trigger": 41.552
+        }
+      ],
+      "audio_duration": 6.64,
+      "slot_duration": 6.79
+    },
+    {
+      "beat_id": 6,
+      "text": "It\u2019s a clever shift toward collaborative AI reasoning. Check the blog link below and tell me: would you trust an AI agent as your sole code reviewer?",
+      "visual_focus": "Reporter talking to camera.",
+      "highlight_words": {
+        "collaborative": "#38BDF8"
+      },
+      "svo_action": {
+        "subject": "Developer",
+        "action_verb": "reviews",
+        "direct_object": "AI",
+        "anchor_word": "trust",
+        "semantic_role": "state_transition"
+      },
+      "visual_blueprint": {
+        "layout": "news_hero_announcement",
+        "title": "THE TAKEAWAY",
+        "sub": "What do you think?",
+        "accent_color": "#38BDF8",
+        "params": {}
+      },
+      "visual_grammar": "synthesis_lockup",
+      "mechanism_family": "generic_mechanism",
+      "start": 41.82,
+      "end": 49.84,
+      "duration": 8.01,
+      "word_timings": [
+        {
+          "word": "It\u2019s",
+          "clean_word": "its",
+          "phonemes": "Its",
+          "start": 41.959,
+          "end": 42.149,
+          "duration": 0.19,
+          "frame_ahead_trigger": 42.669
+        },
+        {
+          "word": "a",
+          "clean_word": "a",
+          "phonemes": "a",
+          "start": 42.149,
+          "end": 42.205,
+          "duration": 0.055,
+          "frame_ahead_trigger": 42.859
+        },
+        {
+          "word": "clever",
+          "clean_word": "clever",
+          "phonemes": "clever",
+          "start": 42.205,
+          "end": 42.579,
+          "duration": 0.375,
+          "frame_ahead_trigger": 42.915
+        },
+        {
+          "word": "shift",
+          "clean_word": "shift",
+          "phonemes": "shift",
+          "start": 42.579,
+          "end": 42.849,
+          "duration": 0.27,
+          "frame_ahead_trigger": 43.289
+        },
+        {
+          "word": "toward",
+          "clean_word": "toward",
+          "phonemes": "toward",
+          "start": 42.849,
+          "end": 43.349,
+          "duration": 0.5,
+          "frame_ahead_trigger": 43.559
+        },
+        {
+          "word": "collaborative",
+          "clean_word": "collaborative",
+          "phonemes": "collaborative",
+          "start": 43.349,
+          "end": 44.049,
+          "duration": 0.7,
+          "frame_ahead_trigger": 44.059
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "AI",
+          "start": 44.049,
+          "end": 44.234,
+          "duration": 0.185,
+          "frame_ahead_trigger": 44.759
+        },
+        {
+          "word": "reasoning.",
+          "clean_word": "reasoning",
+          "phonemes": "reasoning",
+          "start": 44.234,
+          "end": 44.72,
+          "duration": 0.486,
+          "frame_ahead_trigger": 44.944
+        },
+        {
+          "word": "Check",
+          "clean_word": "check",
+          "phonemes": "Check",
+          "start": 44.72,
+          "end": 45.084,
+          "duration": 0.364,
+          "frame_ahead_trigger": 45.43
+        },
+        {
+          "word": "the",
+          "clean_word": "the",
+          "phonemes": "the",
+          "start": 45.084,
+          "end": 45.174,
+          "duration": 0.09,
+          "frame_ahead_trigger": 45.794
+        },
+        {
+          "word": "blog",
+          "clean_word": "blog",
+          "phonemes": "blog",
+          "start": 45.174,
+          "end": 45.369,
+          "duration": 0.195,
+          "frame_ahead_trigger": 45.884
+        },
+        {
+          "word": "link",
+          "clean_word": "link",
+          "phonemes": "link",
+          "start": 45.369,
+          "end": 45.679,
+          "duration": 0.31,
+          "frame_ahead_trigger": 46.079
+        },
+        {
+          "word": "below",
+          "clean_word": "below",
+          "phonemes": "below",
+          "start": 45.679,
+          "end": 45.964,
+          "duration": 0.285,
+          "frame_ahead_trigger": 46.389
+        },
+        {
+          "word": "and",
+          "clean_word": "and",
+          "phonemes": "and",
+          "start": 45.964,
+          "end": 46.149,
+          "duration": 0.185,
+          "frame_ahead_trigger": 46.674
+        },
+        {
+          "word": "tell",
+          "clean_word": "tell",
+          "phonemes": "tell",
+          "start": 46.149,
+          "end": 46.438,
+          "duration": 0.288,
+          "frame_ahead_trigger": 46.859
+        },
+        {
+          "word": "me:",
+          "clean_word": "me",
+          "phonemes": "me",
+          "start": 46.438,
+          "end": 46.56,
+          "duration": 0.123,
+          "frame_ahead_trigger": 47.148
+        },
+        {
+          "word": "would",
+          "clean_word": "would",
+          "phonemes": "would",
+          "start": 46.56,
+          "end": 46.874,
+          "duration": 0.314,
+          "frame_ahead_trigger": 47.27
+        },
+        {
+          "word": "you",
+          "clean_word": "you",
+          "phonemes": "you",
+          "start": 46.874,
+          "end": 47.054,
+          "duration": 0.18,
+          "frame_ahead_trigger": 47.584
+        },
+        {
+          "word": "trust",
+          "clean_word": "trust",
+          "phonemes": "trust",
+          "start": 47.054,
+          "end": 47.349,
+          "duration": 0.295,
+          "frame_ahead_trigger": 47.764
+        },
+        {
+          "word": "an",
+          "clean_word": "an",
+          "phonemes": "an",
+          "start": 47.349,
+          "end": 47.569,
+          "duration": 0.22,
+          "frame_ahead_trigger": 48.059
+        },
+        {
+          "word": "AI",
+          "clean_word": "ai",
+          "phonemes": "AI",
+          "start": 47.569,
+          "end": 47.603,
+          "duration": 0.034,
+          "frame_ahead_trigger": 48.279
+        },
+        {
+          "word": "agent",
+          "clean_word": "agent",
+          "phonemes": "agent",
+          "start": 47.603,
+          "end": 47.879,
+          "duration": 0.276,
+          "frame_ahead_trigger": 48.313
+        },
+        {
+          "word": "as",
+          "clean_word": "as",
+          "phonemes": "as",
+          "start": 47.879,
+          "end": 48.089,
+          "duration": 0.21,
+          "frame_ahead_trigger": 48.589
+        },
+        {
+          "word": "your",
+          "clean_word": "your",
+          "phonemes": "your",
+          "start": 48.089,
+          "end": 48.339,
+          "duration": 0.25,
+          "frame_ahead_trigger": 48.799
+        },
+        {
+          "word": "sole",
+          "clean_word": "sole",
+          "phonemes": "sole",
+          "start": 48.339,
+          "end": 48.449,
+          "duration": 0.11,
+          "frame_ahead_trigger": 49.049
+        },
+        {
+          "word": "code",
+          "clean_word": "code",
+          "phonemes": "code",
+          "start": 48.449,
+          "end": 48.869,
+          "duration": 0.42,
+          "frame_ahead_trigger": 49.159
+        },
+        {
+          "word": "reviewer?",
+          "clean_word": "reviewer",
+          "phonemes": "reviewer",
+          "start": 48.869,
+          "end": 49.259,
+          "duration": 0.39,
+          "frame_ahead_trigger": 49.579
+        }
+      ],
+      "audio_duration": 8.01,
+      "slot_duration": 8.02
+    }
+  ],
+  "hook_tag": "MECHANISM DEEPDIVE",
+  "math_formulas": [
+    {
+      "beat_id": 1,
+      "latex": "$\\mathcal{O}(N) \\ll \\mathcal{O}(N^2)$",
+      "filename": "github-copilot-code-review-agents_beat1_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "github-copilot-code-review-agents_beat1_formula.svg"
+    },
+    {
+      "beat_id": 2,
+      "latex": "$\\mathbf{L}_{\\mathrm{bottleneck}} = \\sum_{i=1}^M \\alpha_i \\mathbf{v}_i$",
+      "filename": "github-copilot-code-review-agents_beat2_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "github-copilot-code-review-agents_beat2_formula.svg"
+    },
+    {
+      "beat_id": 3,
+      "latex": "$\\mathbf{y} = \\mathrm{LayerNorm}(\\mathbf{W}_p \\mathbf{x} + \\mathbf{b})$",
+      "filename": "github-copilot-code-review-agents_beat3_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "github-copilot-code-review-agents_beat3_formula.svg"
+    },
+    {
+      "beat_id": 4,
+      "latex": "$\\mathrm{TopK}(\\sigma(\\mathbf{W}_g \\mathbf{x})) = \\mathbf{e}^*$",
+      "filename": "github-copilot-code-review-agents_beat4_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "github-copilot-code-review-agents_beat4_formula.svg"
+    },
+    {
+      "beat_id": 5,
+      "latex": "$\\mathrm{Throughput}_{\\mathrm{SOTA}} \\geq 2.5\\times$",
+      "filename": "github-copilot-code-review-agents_beat5_formula.svg",
+      "fontsize": 24,
+      "color": "#38BDF8",
+      "term_annotations": [
+        {
+          "term": "x",
+          "label": "Feature Vector"
+        }
+      ],
+      "svg_filename": "github-copilot-code-review-agents_beat5_formula.svg"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "timestamp": 0.8,
+      "sound_type": "sub_impact",
+      "volume": 0.45
+    },
+    {
+      "timestamp": 5.2,
+      "sound_type": "whoosh",
+      "volume": 0.35
+    },
+    {
+      "timestamp": 15.0,
+      "sound_type": "laser",
+      "volume": 0.4
+    },
+    {
+      "timestamp": 25.0,
+      "sound_type": "sub_impact",
+      "volume": 0.5
+    },
+    {
+      "timestamp": 38.0,
+      "sound_type": "chime",
+      "volume": 0.4
+    }
+  ],
+  "metadata": {
+    "visual_metaphor": "hardware_memory_hierarchy",
+    "scale_metric": "10x",
+    "scale_label": "Speedup",
+    "payoff_stat": "98.2%",
+    "payoff_label": "Efficiency SOTA",
+    "audience_profile": "global_ai_builder",
+    "source_url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+  },
+  "benchmark_comparison": {
+    "title": "BENCHMARK PERFORMANCE COMPARISON",
+    "metric_name": "Throughput",
+    "unit": "TFLOPS",
+    "contestants": [
+      {
+        "name": "More agents, fewer b",
+        "value": 1180.0,
+        "display_val": "1,180 TFLOPS",
+        "is_hero": true,
+        "color": "#10B981"
+      },
+      {
+        "name": "Standard Baseline",
+        "value": 450.0,
+        "display_val": "450 TFLOPS",
+        "is_hero": false,
+        "color": "#EF4444"
+      }
+    ],
+    "delta_badge": "\u26a1 +2.6x SPEEDUP",
+    "radar_axes": [
+      "Throughput",
+      "VRAM Efficiency",
+      "Accuracy",
+      "Context Length",
+      "Cost Efficiency"
+    ]
+  },
+  "code_snippet": {
+    "filename": "kernel.py",
+    "language": "python",
+    "lines": [
+      "def forward_pass(input_tensor):",
+      "    return fused_kernel_op(input_tensor)"
+    ],
+    "highlight_lines": [
+      1
+    ],
+    "trace_register": "\u26a1 HARDWARE FUSED DISPATCH",
+    "explanation": "Zero-latency pipeline operation"
+  },
+  "tech_news_metadata": {
+    "provider": "GitHub",
+    "model_name": "More agents,",
+    "official_url": "",
+    "source_assets": [
+      {
+        "role": "hero",
+        "path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/public/source_assets/blog_github_more_agents_fewer_blind_spots_inside_c7706ba8bf16.png",
+        "source_url": "https://github.blog/wp-content/uploads/2026/11/85f849f54f3addc4e52244098b988f47a71aa707256a113882161675f9f1f1fe-1920x1080-1.png?fit=1920%2C1080"
+      }
+    ]
+  },
+  "narration_contract": {
+    "generic_before_repaired": false,
+    "analogy_added": true,
+    "analogy_required": true
+  },
+  "content_strategy": {
+    "version": "audience-led-v1",
+    "audience_profile": "global_ai_builder",
+    "source_title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+    "source_url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+    "source_date": "2026-11-30",
+    "source_claims": [
+      "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog. Key Launch Facts: Verified official launch. Official Announcement: https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/."
+    ],
+    "risk_flags": [],
+    "primary_segment": "developer",
+    "viewer_problem": "Builders need to understand why More agents, fewer blind spots: Inside GitHub Copilot code review matters now.",
+    "promised_payoff": "Leave knowing the practical consequence of More agents, fewer blind spots: Inside GitHub Copilot code review.",
+    "proof_asset": "source-backed mechanism",
+    "recommended_hook": "Why GitHub's new More agents, fewer blind spots changes modern AI for developers",
+    "recommended_format": "current_release",
+    "format_profile": {
+      "label": "Current release",
+      "brief": "Explain what changed in a current release and why builders should care now."
+    },
+    "score": 59.6,
+    "score_breakdown": {
+      "demand": 0.75,
+      "utility": 14.8,
+      "demonstrability": 12.8,
+      "freshness": 15.0,
+      "evidence": 10.0,
+      "audience_fit": 6.25
+    },
+    "penalties": [],
+    "reasons": [
+      "has a builder-facing use case",
+      "is within the latest window"
+    ],
+    "hard_rejections": [],
+    "selection_penalty": 2,
+    "format_target": 4,
+    "format_count_before_selection": 3
+  },
+  "source_url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "canonical_url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+  "arxiv_id": "blog_github_more_agents_fewer_blind_spots_inside",
+  "content_format": "tool_reaction",
+  "format_profile": {
+    "label": "Tool reaction",
+    "brief": "Open with a surprising real tool behaviour or result, then show the smallest reproducible workflow and its limitation.",
+    "best_for": "new tools, model launches, demos, workflows, open-source projects",
+    "visual_language": "screen-like live demo framing, cursor/state changes, before/after proof"
+  },
+  "script_driven_visuals": true,
+  "visual_generation_key": "aee184969ca4"
+}

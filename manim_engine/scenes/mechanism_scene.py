@@ -106,6 +106,8 @@ class MechanismDeepDiveScene(BaseShortScene):
 
         def get_math_svg(index: int, default_svg: str, width: float = 6.4) -> Mobject:
             formulas = spec.get("math_formulas", [])
+            if not 0 <= index < len(formulas):
+                return VectorizedPoint()
             if index < len(formulas):
                 cand_name = formulas[index].get("filename", "")
                 cand_path = PROJECT_ROOT / "public" / "math_svgs" / cand_name
@@ -129,7 +131,7 @@ class MechanismDeepDiveScene(BaseShortScene):
         def get_term_annotations_group(index: int, y_pos: float = 3.9) -> VGroup:
             formulas = spec.get("math_formulas", [])
             chips = []
-            if index < len(formulas):
+            if 0 <= index < len(formulas):
                 ann_list = formulas[index].get("term_annotations", [])
                 for item in ann_list[:2]:
                     term_str = item.get("term", "")

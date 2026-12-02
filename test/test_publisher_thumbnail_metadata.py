@@ -6,6 +6,7 @@ from PIL import Image
 
 from pipeline.publisher import generate_shorts_metadata
 from pipeline.thumbnail_generator import ShortsThumbnailGenerator, _explicit_thumbnail_content
+from pipeline.arxiv_fetcher import canonical_arxiv_url
 
 
 def test_publisher_keeps_current_topic_and_does_not_invent_source_or_old_claims():
@@ -63,6 +64,13 @@ def test_thumbnail_content_never_uses_historical_metric_defaults():
     assert "OpenAI" not in " ".join(content.values())
     assert "79.8" not in " ".join(content.values())
     assert "15.00" not in " ".join(content.values())
+
+
+def test_arxiv_thumbnail_attribution_uses_valid_id_only():
+    assert _explicit_thumbnail_content({"arxiv_id": "2612.02442"})["source_label"] == "arxiv.org"
+    assert _explicit_thumbnail_content({"arxiv_id": "blog_example"})["source_label"] == "Source not provided"
+    assert canonical_arxiv_url("2612.02442v2") == "https://arxiv.org/abs/2612.02442v2"
+    assert canonical_arxiv_url("gh_2612.02442") is None
 
 
 def test_thumbnail_content_uses_only_explicit_stats_and_model():

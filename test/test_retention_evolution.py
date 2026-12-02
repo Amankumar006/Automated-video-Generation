@@ -6,6 +6,7 @@ evolutionary genome multiplier adaptation, and director biasing.
 
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from typing import Dict, Any
 
@@ -227,20 +228,17 @@ class TestRetentionEvolution(unittest.TestCase):
         """VisualDirector must prioritize blueprints that have higher retention multipliers."""
         director = VisualDirector()
         beat_showdown = {
-            "text": "The model achieved explosive throughput and faster execution speed on the benchmark leaderboard.",
-            "visual_focus": "Horizontal bars comparing throughput",
-            "svo_action": {"subject": "Hardware", "action_verb": "races", "direct_object": "Throughput"}
+            "text": "A decision tree examines several layers.",
+            "visual_focus": "A tree with layered branches",
+            "svo_action": {"subject": "Review", "action_verb": "examines", "direct_object": "Code"}
         }
-        bp = director.synthesize_visual_blueprint(beat_showdown, topic="CUDA Attention", beat_id=5)
         from pipeline.retention_genome import retention_genome
-        chosen_mult = retention_genome.get_blueprint_multiplier(bp["layout"])
-        self.assertGreaterEqual(chosen_mult, 1.25)
-        self.assertIn(bp["layout"], ["chalkboard_code_block", "horizontal_race_bars"])
-
-        # When top layout is already used, chooses next highest
-        bp_next = director.synthesize_visual_blueprint(beat_showdown, topic="CUDA Attention", beat_id=5, used_layouts={bp["layout"]})
-        next_mult = retention_genome.get_blueprint_multiplier(bp_next["layout"])
-        self.assertGreaterEqual(next_mult, 1.20)
+        weights = {"tree_hierarchy": 2.0, "layer_stack": 1.5, "pipeline_stages": 1.0}
+        with patch.object(retention_genome, "get_blueprint_multiplier", side_effect=lambda layout: weights.get(layout, .5)):
+            bp = director.synthesize_visual_blueprint(beat_showdown, topic="Code review", beat_id=5)
+            self.assertEqual(bp["layout"], "tree_hierarchy")
+            bp_next = director.synthesize_visual_blueprint(beat_showdown, topic="Code review", beat_id=5, used_layouts={bp["layout"]})
+            self.assertEqual(bp_next["layout"], "layer_stack")
 
 
 if __name__ == "__main__":

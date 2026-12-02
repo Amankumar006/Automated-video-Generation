@@ -410,7 +410,8 @@ def test_daemon_run_daily_cycle_mixed_count_3_balances_all_three_pillars(monkeyp
     res = daemon.run_daily_cycle(
         count=3,
         dry_run=True,
-        source="mixed"
+        source="mixed",
+        reference_date=REFERENCE_DATE,
     )
 
     assert len(res) == 3

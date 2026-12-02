@@ -218,44 +218,17 @@ def enforce_script_schema(
 
     clean_spec["beats"] = beats
 
-    # Ensure math_formulas has exactly 5 formulas (Beats 1..5)
+    # Normalize supplied formulas without inventing claims for missing beats.
     raw_formulas = clean_spec.get("math_formulas")
     if not isinstance(raw_formulas, list):
         raw_formulas = []
 
-    default_latex = [
-        r"$\mathcal{O}(N) \ll \mathcal{O}(N^2)$",
-        r"$\mathbf{L}_{\mathrm{bottleneck}} = \sum_{i=1}^M \alpha_i \mathbf{v}_i$",
-        r"$\mathbf{y} = \mathrm{LayerNorm}(\mathbf{W}_p \mathbf{x} + \mathbf{b})$",
-        r"$\mathrm{TopK}(\sigma(\mathbf{W}_g \mathbf{x})) = \mathbf{e}^*$",
-        r"$\mathrm{Throughput}_{\mathrm{SOTA}} \ge 2.5\times$"
-    ]
-
     math_formulas = []
-    for i in range(1, 6):
-        mf_match = None
-        for mf in raw_formulas:
-            if isinstance(mf, dict) and mf.get("beat_id") == i:
-                mf_match = mf
-                break
-
-        if mf_match:
-            f_item = dict(mf_match)
-        elif i - 1 < len(raw_formulas) and isinstance(raw_formulas[i - 1], dict):
-            f_item = dict(raw_formulas[i - 1])
-            f_item["beat_id"] = i
-        else:
-            f_item = {
-                "beat_id": i,
-                "latex": default_latex[i - 1],
-                "filename": f"{clean_id}_beat{i}_formula.svg",
-                "fontsize": 24,
-                "color": "#38BDF8",
-                "term_annotations": [{"term": "x", "label": "Feature Vector"}]
-            }
-
-        if "latex" not in f_item or not f_item["latex"]:
-            f_item["latex"] = default_latex[i - 1]
+    for position, formula in enumerate(raw_formulas, 1):
+        if not isinstance(formula, dict) or not formula.get("latex"):
+            continue
+        f_item = dict(formula)
+        i = f_item.get("beat_id", position)
         if "filename" not in f_item or not f_item["filename"]:
             f_item["filename"] = f"{clean_id}_beat{i}_formula.svg"
         if "fontsize" not in f_item:
@@ -263,7 +236,7 @@ def enforce_script_schema(
         if "color" not in f_item:
             f_item["color"] = "#38BDF8"
         if not isinstance(f_item.get("term_annotations"), list):
-            f_item["term_annotations"] = [{"term": "x", "label": "Feature Vector"}]
+            f_item["term_annotations"] = []
         f_item["svg_filename"] = f_item["filename"]
         f_item["beat_id"] = i
         math_formulas.append(f_item)
@@ -283,45 +256,8 @@ def enforce_script_schema(
     # Ensure metadata
     if not isinstance(clean_spec.get("metadata"), dict):
         clean_spec["metadata"] = {}
-    meta = clean_spec["metadata"]
-    if "visual_metaphor" not in meta:
-        meta["visual_metaphor"] = "hardware_memory_hierarchy"
-    if "scale_metric" not in meta:
-        meta["scale_metric"] = "10x"
-    if "scale_label" not in meta:
-        meta["scale_label"] = "Speedup"
-    if "payoff_stat" not in meta:
-        meta["payoff_stat"] = "98.2%"
-    if "payoff_label" not in meta:
-        meta["payoff_label"] = "Efficiency SOTA"
-
-    # Ensure benchmark comparison
-    if not isinstance(clean_spec.get("benchmark_comparison"), dict):
-        clean_spec["benchmark_comparison"] = {
-            "title": "BENCHMARK PERFORMANCE COMPARISON",
-            "metric_name": "Throughput",
-            "unit": "TFLOPS",
-            "contestants": [
-                {"name": topic[:20], "value": 1180.0, "display_val": "1,180 TFLOPS", "is_hero": True, "color": "#10B981"},
-                {"name": "Standard Baseline", "value": 450.0, "display_val": "450 TFLOPS", "is_hero": False, "color": "#EF4444"}
-            ],
-            "delta_badge": "⚡ +2.6x SPEEDUP",
-            "radar_axes": ["Throughput", "VRAM Efficiency", "Accuracy", "Context Length", "Cost Efficiency"]
-        }
-
-    # Ensure code snippet
-    if not isinstance(clean_spec.get("code_snippet"), dict):
-        clean_spec["code_snippet"] = {
-            "filename": "kernel.py",
-            "language": "python",
-            "lines": [
-                "def forward_pass(input_tensor):",
-                "    return fused_kernel_op(input_tensor)"
-            ],
-            "highlight_lines": [1],
-            "trace_register": "⚡ HARDWARE FUSED DISPATCH",
-            "explanation": "Zero-latency pipeline operation"
-        }
+    # Benchmarks, numeric metadata, and code must come from the source/spec.
+    # An absent optional field is safer than a fabricated hardware example.
 
     return clean_spec
 

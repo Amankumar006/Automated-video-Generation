@@ -1121,6 +1121,154 @@
         "format_count_before_selection": 1
       },
       "content_format": "comparison"
+    },
+    "gh_n8n_io_nod": {
+      "title": "nod: Open source personal agent with its own computer",
+      "category": "mechanism_deepdive",
+      "source": "github",
+      "produced_at": "2026-11-29T13:06:44.016201+00:00",
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_nod_personal_agent_mechanism_deepdive.mp4",
+      "status": "completed",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "nod: Open source personal agent with its own computer",
+        "source_url": "https://github.com/n8n-io/nod",
+        "source_date": "2026-11-29T12:51:43Z",
+        "source_claims": [
+          "Open source personal agent with its own computer. It chases invoices, preps your calls and cancels trials on real websites, and asks before it acts. Runs on your machine with the model you choose. By n8n. Key open-source repository: n8n-io/nod with 5,076 GitHub stars."
+        ],
+        "risk_flags": [],
+        "primary_segment": "developer",
+        "viewer_problem": "Builders need to know what nod: Open source personal agent with its own computer changes in a real workflow.",
+        "promised_payoff": "Leave knowing when to try nod: Open source personal agent with its own computer and what limitation to expect.",
+        "proof_asset": "source code or execution kernel",
+        "recommended_hook": "How nod actually runs inside your GPU memory",
+        "recommended_format": "practical_demo",
+        "format_profile": {
+          "label": "Practical demo",
+          "brief": "Show a real workflow, result, limitation, and who should use it."
+        },
+        "score": 65.87,
+        "score_breakdown": {
+          "demand": 1.47,
+          "utility": 14.8,
+          "demonstrability": 14.6,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 10.0
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "can show a concrete mechanism or proof",
+          "is within the latest window",
+          "matches the global builder audience"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 2,
+        "format_target": 8,
+        "format_count_before_selection": 5
+      },
+      "content_format": "practical_demo"
+    },
+    "blog_github_more_agents_fewer_blind_spots_inside": {
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "category": "tech_news",
+      "source": "blogs",
+      "produced_at": "2026-12-01T02:52:45.326406+00:00",
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_github-copilot-code-review-agents_tech_news.mp4",
+      "status": "completed",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+        "source_url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+        "source_date": "2026-11-30",
+        "source_claims": [
+          "How Copilot code review combines independent AI reviewers to find more bugs with less noise. The post More agents, fewer blind spots: Inside GitHub Copilot code review appeared first on The GitHub Blog. Key Launch Facts: Verified official launch. Official Announcement: https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/."
+        ],
+        "risk_flags": [],
+        "primary_segment": "developer",
+        "viewer_problem": "Builders need to understand why More agents, fewer blind spots: Inside GitHub Copilot code review matters now.",
+        "promised_payoff": "Leave knowing the practical consequence of More agents, fewer blind spots: Inside GitHub Copilot code review.",
+        "proof_asset": "source-backed mechanism",
+        "recommended_hook": "Why GitHub's new More agents, fewer blind spots changes modern AI for developers",
+        "recommended_format": "current_release",
+        "format_profile": {
+          "label": "Current release",
+          "brief": "Explain what changed in a current release and why builders should care now."
+        },
+        "score": 59.6,
+        "score_breakdown": {
+          "demand": 0.75,
+          "utility": 14.8,
+          "demonstrability": 12.8,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 6.25
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "is within the latest window"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 2,
+        "format_target": 4,
+        "format_count_before_selection": 3
+      },
+      "content_format": "current_release"
+    },
+    "2612.02442": {
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "category": "architecture_breakdown",
+      "source": "arxiv",
+      "produced_at": "2026-12-02T11:11:36.934087+00:00",
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_freehand_harness_breakdown_architecture_breakdown.mp4",
+      "status": "completed",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+        "source_url": "https://arxiv.org/abs/2612.02442",
+        "source_date": "2026-11-30T19:00:00.000Z",
+        "source_claims": [
+          "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch;"
+        ],
+        "risk_flags": [],
+        "primary_segment": "technical_founder",
+        "viewer_problem": "Builders need to know what Freehand: The Bitter Lesson Comes to Agent Harnesses changes in a real workflow.",
+        "promised_payoff": "Leave knowing when to try Freehand: The Bitter Lesson Comes to Agent Harnesses and what limitation to expect.",
+        "proof_asset": "source-backed mechanism",
+        "recommended_hook": "I tested Freehand: The Bitter Lesson Comes to Agent Harnesses so you can see what it actually changes.",
+        "recommended_format": "practical_demo",
+        "format_profile": {
+          "label": "Practical demo",
+          "brief": "Show a real workflow, result, limitation, and who should use it."
+        },
+        "score": 76.75,
+        "score_breakdown": {
+          "demand": 9.65,
+          "utility": 20.0,
+          "demonstrability": 14.6,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 7.5
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "can show a concrete mechanism or proof",
+          "is within the latest window",
+          "matches the global builder audience"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 0,
+        "format_target": 8,
+        "format_count_before_selection": 6
+      },
+      "content_format": "practical_demo"
     }
   }
 }

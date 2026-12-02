@@ -20,6 +20,18 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CACHE_BASE_DIR = PROJECT_ROOT / "public" / "arxiv_cache"
 
 
+def canonical_arxiv_url(identifier: Any) -> Optional[str]:
+    """Build a source URL only for a complete, recognizable arXiv identifier."""
+    if not isinstance(identifier, str):
+        return None
+    value = identifier.strip()
+    if re.fullmatch(r"\d{4}\.\d{4,5}(?:v[1-9]\d*)?", value) or re.fullmatch(
+        r"[a-z][a-z.-]*/\d{7}(?:v[1-9]\d*)?", value, re.IGNORECASE
+    ):
+        return f"https://arxiv.org/abs/{value}"
+    return None
+
+
 def extract_arxiv_id(query: str) -> str:
     """Extracts clean arXiv ID from URL or raw ID string."""
     query = query.strip()

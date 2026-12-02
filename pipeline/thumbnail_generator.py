@@ -22,6 +22,7 @@ from pipeline.config import (
     WORKSPACE_ROOT, BG_CARBON, COLOR_MINT, COLOR_CYAN,
     COLOR_GOLD, COLOR_DANGER, COLOR_SLATE, COLOR_CARD_BG
 )
+from pipeline.arxiv_fetcher import canonical_arxiv_url
 
 # Output directory for thumbnails
 THUMBNAILS_DIR = PROJECT_ROOT / "public" / "thumbnails"
@@ -137,6 +138,7 @@ def _explicit_thumbnail_content(
         ),
         None,
     )
+    source_url = source_url or canonical_arxiv_url(spec.get("arxiv_id"))
     provider = spec.get("source_provider") or spec.get("provider") or meta.get("source_provider") or meta.get("provider")
     tts_provider = spec.get("tts_provider") or meta.get("tts_provider")
     if source_url:

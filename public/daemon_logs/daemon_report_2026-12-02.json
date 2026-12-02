@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "total_reels": 1,
+  "reels": [
+    {
+      "reel_index": 1,
+      "timestamp": "2026-12-02 11:04:16 UTC",
+      "paper_id": "2612.02442",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "category": "architecture_breakdown",
+      "source": "arxiv",
+      "taxonomy": "developer_perks",
+      "analytics_multiplier": 1.05,
+      "video_path": "/home/runner/work/Automated-video-Generation/Automated-video-Generation/final_freehand_harness_breakdown_architecture_breakdown.mp4",
+      "resolution": "1440x2560 @ 60fps",
+      "editorial_notes": {
+        "selected_index": 1,
+        "reasoning": "High audience velocity for developer perks; challenges the 'status quo' of AI agent architecture, which fits perfectly into 3b1b's style of questioning foundational assumptions.",
+        "recommended_hook": "Is your AI agent harness actually making your models dumber by doing too much work for them?",
+        "suggested_everyday_analogy": "A bicycle with training wheels that eventually prevents the rider from learning to balance."
+      },
+      "content_format": "tool_reaction",
+      "content_strategy": {
+        "version": "audience-led-v1",
+        "audience_profile": "global_ai_builder",
+        "source_title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+        "source_url": "https://arxiv.org/abs/2612.02442",
+        "source_date": "2026-11-30T19:00:00.000Z",
+        "source_claims": [
+          "The Bitter Lesson holds that knowledge we build into AI systems helps at first and is eventually outgrown by general methods. We show that this lesson has now come to agent harnesses. Mainstream harnesses decide a great deal on the model's behalf -- prompts prescribe how to approach a task, tool suites and timeouts fix how to act, and threshold compaction decides what to remember -- and every such decision is fixed before the model has seen the task. For weaker models these presets are a crutch;"
+        ],
+        "risk_flags": [],
+        "primary_segment": "technical_founder",
+        "viewer_problem": "Builders need to know what Freehand: The Bitter Lesson Comes to Agent Harnesses changes in a real workflow.",
+        "promised_payoff": "Leave knowing when to try Freehand: The Bitter Lesson Comes to Agent Harnesses and what limitation to expect.",
+        "proof_asset": "source-backed mechanism",
+        "recommended_hook": "I tested Freehand: The Bitter Lesson Comes to Agent Harnesses so you can see what it actually changes.",
+        "recommended_format": "practical_demo",
+        "format_profile": {
+          "label": "Practical demo",
+          "brief": "Show a real workflow, result, limitation, and who should use it."
+        },
+        "score": 76.75,
+        "score_breakdown": {
+          "demand": 9.65,
+          "utility": 20.0,
+          "demonstrability": 14.6,
+          "freshness": 15.0,
+          "evidence": 10.0,
+          "audience_fit": 7.5
+        },
+        "penalties": [],
+        "reasons": [
+          "has a builder-facing use case",
+          "can show a concrete mechanism or proof",
+          "is within the latest window",
+          "matches the global builder audience"
+        ],
+        "hard_rejections": [],
+        "selection_penalty": 0,
+        "format_target": 8,
+        "format_count_before_selection": 6
+      }
+    }
+  ]
+}
