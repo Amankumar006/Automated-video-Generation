@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pipeline.auto_produce import enforce_script_quality_for_publication, reject_known_fabricated_defaults
+from pipeline.auto_produce import auto_produce, enforce_script_quality_for_publication, reject_known_fabricated_defaults
 from pipeline.llm_router import enforce_script_schema
 from pipeline.visual_director import VisualDirector
 from pipeline.benchmark_extractor import BenchmarkExtractor
@@ -63,3 +63,9 @@ def test_visual_director_replaces_unbacked_race_blueprint():
     }]}
     result = VisualDirector().prepare_storyboard_for_spec(spec, allow_figure_extraction=False)
     assert result["beats"][0]["visual_blueprint"]["layout"] == "tree_hierarchy"
+
+
+@pytest.mark.parametrize("destination", ["publish", "publish_instagram", "publish_x", "publish_linkedin"])
+def test_legacy_renderer_cannot_publish_unaudited_defaults(destination):
+    with pytest.raises(RuntimeError, match="Legacy scenes"):
+        auto_produce(topic="Example", legacy_engine=True, **{destination: True})

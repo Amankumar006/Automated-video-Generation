@@ -71,6 +71,8 @@ def auto_produce(
     visual_mode: Optional[str] = None
 ) -> str:
 
+    if legacy_engine and (publish or publish_instagram or publish_x or publish_linkedin):
+        raise RuntimeError("Legacy scenes contain unaudited fallback claims and cannot be published")
 
     if language in ("both", "all", "dual"):
         print("\n=======================================================")
