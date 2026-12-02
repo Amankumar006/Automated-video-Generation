@@ -14,6 +14,7 @@ Verifies:
 """
 
 import sys
+import datetime
 import json
 import urllib.request
 import urllib.error
@@ -293,7 +294,7 @@ def test_to_candidate_spec_contract():
 def test_offline_only_mode_returns_curated_digest_without_network():
     """Verifies that offline_only mode operates with 0 network calls."""
     fetcher = OfficialBlogsFetcher(offline_only=True)
-    digest = fetcher.get_official_blogs_digest(limit=5, offline_only=True)
+    digest = fetcher.get_official_blogs_digest(limit=5, offline_only=True, reference_date=datetime.date(2026, 10, 11))
 
     assert len(digest) == 5
     ids = [d["id"] for d in digest]
@@ -397,7 +398,7 @@ def test_daemon_scans_blogs_source(monkeypatch):
 def test_daemon_mixed_source_includes_blogs():
     """Validates that source='mixed' includes official blog candidates alongside papers and perks."""
     from pipeline.official_blogs_fetcher import get_official_blogs_digest
-    digest = get_official_blogs_digest(limit=5, offline_only=True)
+    digest = get_official_blogs_digest(limit=5, offline_only=True, reference_date=datetime.date(2026, 10, 11))
     assert len(digest) >= 5
     assert all(d["id"].startswith("blog_") for d in digest)
 
