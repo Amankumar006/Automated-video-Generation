@@ -131,37 +131,14 @@ class VisualDirector:
 
         if beat_id == 4:
             return {
-                "layout": "horizontal_race_bars",
+                "layout": "tree_hierarchy",
                 "semantic_role": semantic_role,
                 "title": title,
                 "sub": sub,
                 "accent_color": "#10B981",
-                "metric_name": "VERIFIED BENCHMARK",
-                "unit": "SCORE",
-                "contestants": [
-                    {
-                        "name": f"{subject[:14]} (NEW)",
-                        "value": 100.0,
-                        "display_val": "NEW RESULT",
-                        "is_hero": True,
-                        "color": "#10B981",
-                    },
-                    {
-                        "name": "FRONTIER BASELINE",
-                        "value": 85.0,
-                        "display_val": "BASELINE",
-                        "is_hero": False,
-                        "color": "#38BDF8",
-                    },
-                    {
-                        "name": "PREVIOUS RELEASE",
-                        "value": 72.0,
-                        "display_val": "PREVIOUS",
-                        "is_hero": False,
-                        "color": "#64748B",
-                    },
-                ],
-                "delta_badge": "VERIFIED RESULT — COMPARE THE GAP",
+                "root_label": "EVIDENCE",
+                "optimal_label": "SOURCE FINDING",
+                "pruned_label": "UNVERIFIED",
             }
 
         # Beat 5 is deliberately a catalog: pricing and availability are a
@@ -306,59 +283,8 @@ class VisualDirector:
                 "efficiency_label": "O(1) CONSTANT LATENCY"
             })
 
-        # Showdown 1: Horizontal Benchmark Drag-Race Bars
-        if any(k in text for k in ["throughput", "tflops", "race", "speedup", "faster", "benchmark", "leaderboard", "tokens/s", "drag race", "baseline", "outperform", "gflops", "speed"]):
-            candidates.append({
-                "layout": "horizontal_race_bars",
-                "title": f"BENCHMARK RACE: {subj.upper()[:16]}",
-                "sub": v_focus[:65] or "Hardware throughput and execution speed drag race",
-                "accent_color": "#10B981",
-                "metric_name": "THROUGHPUT",
-                "unit": "TFLOPS",
-                "contestants": [
-                    {"name": f"{subj[:14]} (Ours)", "value": 1180.0, "display_val": "1,180 TFLOPS", "is_hero": True, "color": "#10B981"},
-                    {"name": "Prior SOTA", "value": 660.0, "display_val": "660 TFLOPS", "is_hero": False, "color": "#38BDF8"},
-                    {"name": "cuDNN Native", "value": 610.0, "display_val": "610 TFLOPS", "is_hero": False, "color": "#A855F7"},
-                    {"name": "PyTorch Baseline", "value": 240.0, "display_val": "240 TFLOPS", "is_hero": False, "color": "#EF4444"}
-                ],
-                "delta_badge": "⚡ +78.8% SPEEDUP OVER PRIOR SOTA"
-            })
-
-        # Showdown 2: Radar / Spider Pareto Frontier Tradeoff
-        if any(k in text for k in ["radar", "spider", "pareto", "tradeoff", "trade-off", "frontier", "dimensions", "cost efficiency", "compromise", "multi-dimensional"]):
-            candidates.append({
-                "layout": "radar_pareto_plot",
-                "title": f"PARETO FRONTIER: {subj.upper()[:16]}",
-                "sub": v_focus[:65] or "Multi-dimensional performance tradeoff across frontier architectures",
-                "accent_color": "#10B981",
-                "axes": ["Throughput", "VRAM Efficiency", "Accuracy", "Context Length", "Cost Efficiency"],
-                "models": [
-                    {"name": f"{subj[:14]} (Ours)", "scores": [0.94, 0.90, 0.92, 0.88, 0.96], "is_hero": True, "color": "#10B981", "fill_opacity": 0.35},
-                    {"name": "Proprietary Incumbent", "scores": [0.62, 0.48, 0.95, 0.85, 0.22], "is_hero": False, "color": "#EF4444", "fill_opacity": 0.20}
-                ],
-                "delta_badge": "⚡ DOMINATES PARETO FRONTIER AT FRACTION OF COST"
-            })
-
-        # Code Execution 1: Chalkboard Syntax Code Block & Live Register
-        # Dedicated to Beat 3 or 4 when explaining the kernel implementation
-        if (beat_id in [3, 4, 5] or beat_id is None) and any(k in (text + " " + topic.lower()) for k in ["function", "kernel", "algorithm", "implementation", "compile", "python", "cuda", "syntax", "source code", "snippet"]):
-            candidates.append({
-                "layout": "chalkboard_code_block",
-                "title": f"KERNEL IMPLEMENTATION: {subj.upper()[:16]}",
-                "sub": v_focus[:65] or "Core algorithmic loop running directly inside GPU memory",
-                "accent_color": "#38BDF8",
-                "filename": f"{subj.lower()[:12]}_kernel.py",
-                "language": "python",
-                "lines": [
-                    f"def execute_{action.lower()[:10]}(tensor_in):",
-                    f"    state = {subj.lower()[:12]}_cache()",
-                    f"    out = fused_{action.lower()[:10]}_step(tensor_in)",
-                    "    return synchronize(state, out)"
-                ],
-                "highlight_lines": [2, 3],
-                "trace_register": f"⚡ ACTIVE STATE: {obj.upper()[:24]}",
-                "delta_badge": "⚡ ZERO MEMORY COPY OVERHEAD"
-            })
+        # Benchmarks, radar scores, and code are assigned only from supplied data
+        # in prepare_storyboard_for_spec, never synthesized from keywords here.
 
         # 5. Mirror / Blur / Contrast / Side-by-Side Comparison
         if any(k in text for k in ["mirror", "reflection", "forget", "blur", "versus", "compare", "traditional", "prior", "baseline", "monolithic"]):
@@ -521,7 +447,7 @@ class VisualDirector:
             # -------------------------------------------------------------
             # BEAT 5: Automated Showdown & Benchmark Visualizer (Visual Engine 5.0)
             # -------------------------------------------------------------
-            if b_id == 5:
+            if b_id == 5 and isinstance(spec.get("benchmark_comparison"), dict) and spec["benchmark_comparison"].get("contestants"):
                 v_foc = b.get("visual_focus", "")
                 if len(v_foc) > 55:
                     v_foc = v_foc[:55].rsplit(" ", 1)[0]
@@ -677,6 +603,16 @@ class VisualDirector:
                 b["visual_blueprint"] = blueprint
 
             layout = blueprint.get("layout", "pipeline_stages")
+            comparison = spec.get("benchmark_comparison") or {}
+            has_comparison = isinstance(comparison, dict) and bool(comparison.get("contestants"))
+            if layout in {"horizontal_race_bars", "benchmark_race", "race_bars", "comparative_bars", "radar_pareto_plot"} and not has_comparison:
+                blueprint = {
+                    "layout": "tree_hierarchy", "title": topic.upper()[:24],
+                    "sub": b.get("visual_focus", "")[:65],
+                    "root_label": "INPUT", "optimal_label": "OUTPUT", "pruned_label": "ALTERNATIVE",
+                }
+                b["visual_blueprint"] = blueprint
+                layout = blueprint["layout"]
             used_layouts.add(layout)
             params = blueprint.get("params", {})
             # Flatten top-level blueprint metadata into params for the composition

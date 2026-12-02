@@ -294,17 +294,15 @@ class ElevenLabsVoiceProvider(BaseVoiceProvider):
                 raise VoiceQuotaExceededError(f"ElevenLabs rate/quota limit reached: {e}")
             raise VoiceEngineError(f"ElevenLabs network request failed: {e}")
 
-        resp_text_lower = resp.text.lower()
-        if (
-            resp.status_code in (401, 402, 429)
-            or is_quota_error(resp.text)
-            or is_quota_error(resp.status_code)
-        ):
-            if resp.status_code == 401 and not is_quota_error(resp.text):
-                raise VoiceAuthError(f"ElevenLabs authorization failed (401): {resp.text}")
-            raise VoiceQuotaExceededError(f"ElevenLabs quota/credit limit exceeded ({resp.status_code}): {resp.text}")
-        elif resp.status_code != 200:
-            raise VoiceEngineError(f"ElevenLabs API error (status {resp.status_code}): {resp.text[:200]}")
+        # A successful response contains binary audio, not an error message.
+        # Decoding it as text can randomly match quota patterns such as "429".
+        if resp.status_code != 200:
+            error_text = resp.text[:500]
+            if resp.status_code == 401 and not is_quota_error(error_text):
+                raise VoiceAuthError(f"ElevenLabs authorization failed (401): {error_text}")
+            if is_quota_error(resp.status_code) or is_quota_error(error_text):
+                raise VoiceQuotaExceededError(f"ElevenLabs quota/credit limit exceeded ({resp.status_code}): {error_text}")
+            raise VoiceEngineError(f"ElevenLabs API error (status {resp.status_code}): {error_text[:200]}")
 
         char_cost = int(resp.headers.get("character-cost", len(norm_text)))
         history_id = resp.headers.get("history-item-id", "")

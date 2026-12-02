@@ -28,6 +28,25 @@ from pipeline.script_generator import generate_script
 from pipeline.audio_synthesizer import synthesize_audio_for_spec
 from pipeline.run_pipeline import render_scene, mux_final_short, extract_frames, CATEGORY_SCENE_MAP
 
+def enforce_script_quality_for_publication(report, publishing: bool) -> None:
+    """Prevent a rejected narration from being sent to a publication target."""
+    if publishing and not report.passed:
+        raise RuntimeError(f"Script quality gate failed: {report.summary_verdict}")
+
+def reject_known_fabricated_defaults(spec: Dict[str, Any], publishing: bool) -> None:
+    """Catch historic synthetic hardware examples in already-saved templates."""
+    if not publishing:
+        return
+    comparison = spec.get("benchmark_comparison") or {}
+    if isinstance(comparison, dict):
+        values = {str(c.get("value")).removesuffix(".0") for c in comparison.get("contestants", []) if isinstance(c, dict)}
+        if {"1180", "450"}.issubset(values) and "2.6x" in str(comparison.get("delta_badge", "")).lower():
+            raise RuntimeError("Publication blocked: template contains a known fabricated benchmark example")
+    for formula in spec.get("math_formulas") or []:
+        latex = str(formula.get("latex", "")) if isinstance(formula, dict) else ""
+        if r"\mathrm{Throughput}_{\mathrm{SOTA}}" in latex and "2.5" in latex and r"\times" in latex:
+            raise RuntimeError("Publication blocked: template contains a known fabricated throughput formula")
+
 def auto_produce(
     topic: str = None,
     arxiv: str = None,
@@ -273,10 +292,14 @@ def auto_produce(
     from pipeline.script_critic import ScriptCritic
     script_critic = ScriptCritic()
     script_report = script_critic.evaluate_script(spec, use_llm=False)
+    reject_known_fabricated_defaults(spec, publish or publish_instagram or publish_x or publish_linkedin)
     print(f"   📊 Pedagogical Score: {script_report.overall_score}/10 | Audience Level: Grade {script_report.grade_level} | Reading Ease: {script_report.reading_ease}/100")
     print(f"   💡 Everyday Analogies Found: {script_report.total_analogies} | Heavy Academic Jargon: {script_report.total_critical_jargon}")
     if not script_report.passed:
         print(f"   ⚠️ Script Warning: {script_report.summary_verdict}")
+        enforce_script_quality_for_publication(
+            script_report, publish or publish_instagram or publish_x or publish_linkedin
+        )
     else:
         print(f"   ✅ Script Quality Gate Passed: Conversational, accessible, and grounded in everyday examples.")
 
