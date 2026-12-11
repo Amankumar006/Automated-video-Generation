@@ -183,7 +183,7 @@ def test_daemon_direct_arxiv_dynamic_classification(monkeypatch):
 def test_daemon_mixed_source_candidate_diversity():
     """Validates that candidate scanning under source='mixed' includes verified developer perks."""
     from pipeline.tech_perks_fetcher import get_verified_perks_digest
-    perks = get_verified_perks_digest(limit=5)
+    perks = get_verified_perks_digest(limit=5, allow_stale=True)
 
     assert len(perks) >= 5
     perk_ids = [p["id"] for p in perks]
@@ -276,7 +276,7 @@ def test_run_pipeline_bypasses_arxiv_figure_extraction_for_perks(monkeypatch):
         figure_extraction_called = True
         return []
 
-    monkeypatch.setattr("sys.argv", ["run_pipeline.py", "--perk", "anthropic_startup_program", "--dry-run"])
+    monkeypatch.setattr("sys.argv", ["run_pipeline.py", "--perk", "anthropic_startup_program", "--dry-run", "--allow-stale"])
     monkeypatch.setattr("pipeline.run_pipeline.generate_script", lambda **kwargs: mock_spec)
     monkeypatch.setattr("pipeline.run_pipeline.synthesize_audio_for_spec", lambda *args, **kwargs: mock_audio)
     monkeypatch.setattr("pipeline.arxiv_vector_extractor.extract_paper_figures", mock_extract_figures)

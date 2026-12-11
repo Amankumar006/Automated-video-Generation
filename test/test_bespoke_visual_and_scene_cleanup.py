@@ -270,10 +270,10 @@ def test_bespoke_synthesizer_failover_openrouter_to_ollama_on_429():
         assert mock_ollama_instance.generate_completion.called
 
 
-def test_bespoke_synthesizer_all_providers_exhausted_returns_none():
+def test_bespoke_synthesizer_all_providers_exhausted_uses_checked_fallback(tmp_path, monkeypatch):
     """
     Verifies that when all providers (Gemini, Groq, OpenRouter, Ollama) are exhausted,
-    synthesis gracefully returns None without throwing unhandled exceptions.
+    synthesis uses a checked deterministic fallback without another provider call.
     """
     quota_tracker.record_exhausted("gemini", "Gemini 429")
     quota_tracker.record_exhausted("groq", "Groq 429")
@@ -281,6 +281,9 @@ def test_bespoke_synthesizer_all_providers_exhausted_returns_none():
     quota_tracker.record_exhausted("ollama", "Ollama 429")
 
     synth = BespokeVisualSynthesizer()
+    monkeypatch.setattr("pipeline.bespoke_visual_synthesizer.GENERATED_VISUALS_DIR", tmp_path)
+    monkeypatch.setattr(synth, "_generate_code", lambda prompt: None)
+    monkeypatch.setattr(synth, "_repair_code", lambda *args: pytest.fail("empty code should not be repaired"))
     unique_id = f"test_all_exhausted_{uuid.uuid4().hex[:8]}"
 
     sample_spec = {
@@ -291,7 +294,8 @@ def test_bespoke_synthesizer_all_providers_exhausted_returns_none():
     sample_beat = sample_spec["beats"][0]
 
     out_file = synth.synthesize_visual_for_beat(sample_spec, sample_beat, 1)
-    assert out_file is None
+    assert out_file is not None
+    assert Path(out_file).exists()
 
 
 def test_bespoke_synthesizer_honors_preferred_model():

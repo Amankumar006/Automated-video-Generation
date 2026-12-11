@@ -589,7 +589,7 @@ def test_fetch_candidates_for_pillar_deep_pagination_perks():
     remaining unprocessed perks from the registry instead of returning empty.
     """
     from pipeline.tech_perks_fetcher import tech_perks_fetcher
-    all_perks = tech_perks_fetcher.get_trending_perks_digest(limit=10)
+    all_perks = tech_perks_fetcher.get_trending_perks_digest(limit=10, allow_stale=True)
     assert len(all_perks) >= 6, "Expected at least 6 verified perks in registry"
 
     # Put top 5 in history
@@ -597,7 +597,7 @@ def test_fetch_candidates_for_pillar_deep_pagination_perks():
         "processed_papers": {p["id"]: {"title": p["title"], "status": "completed"} for p in all_perks[:5]}
     }
 
-    res = fetch_candidates_for_pillar("perks", limit=5, history=history)
+    res = fetch_candidates_for_pillar("perks", limit=5, history=history, allow_stale=True)
     assert len(res) >= 1
     # Verify all returned candidates are actually unprocessed
     assert all(r["id"] not in history["processed_papers"] for r in res)
