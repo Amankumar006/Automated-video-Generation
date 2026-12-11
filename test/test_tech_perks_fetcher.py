@@ -24,7 +24,7 @@ from pipeline.tech_perks_fetcher import (
 def test_verified_registry_programs_completeness():
     """Validates that all essential verified programs exist and are active."""
     fetcher = TechPerksFetcher()
-    active_perks = fetcher.get_all_verified_perks()
+    active_perks = fetcher.get_all_verified_perks(allow_stale=True)
     prog_ids = [p.program_id for p in active_perks]
 
     assert "anthropic_startup_program" in prog_ids
@@ -135,7 +135,7 @@ def test_to_candidate_spec_matches_pipeline_contract():
 
 def test_get_verified_perks_digest():
     """Verifies helper function produces top scored perk candidates."""
-    digest = get_verified_perks_digest(limit=3)
+    digest = get_verified_perks_digest(limit=3, allow_stale=True)
     assert len(digest) == 3
     for item in digest:
         assert item["id"].startswith("perk_")

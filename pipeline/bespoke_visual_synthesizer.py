@@ -353,12 +353,11 @@ class BespokeVisualSynthesizer:
         raw_code = self._generate_code(prompt)
         if not raw_code:
             print(f"   ⚠️ Visual synthesis returned empty response for Beat {beat_id}.")
-            return None
-
-        clean_code = self._extract_python_code(raw_code)
+        clean_code = self._extract_python_code(raw_code) if raw_code else ""
 
         # Stage 1: Validate through AST & Dry-Run Sandbox
-        is_valid, err_msg = validate_synthesized_visual_code(clean_code)
+        is_valid, err_msg = (validate_synthesized_visual_code(clean_code) if raw_code
+                             else (False, "Visual provider returned no code"))
         if is_valid:
             quality_valid, quality_err = validate_visual_quality_contract(clean_code)
             if not quality_valid:
@@ -369,7 +368,7 @@ class BespokeVisualSynthesizer:
                 is_valid, err_msg = False, semantic_err
 
         # Stage 2: 1-Shot Self-Healing if validation failed
-        if not is_valid and allow_self_healing:
+        if not is_valid and raw_code and allow_self_healing:
             print(f"   🔧 [Self-Healing Sandbox] Beat {beat_id} code flagged error: {err_msg[:80]}... Attempting 1-shot repair.")
             clean_code = self._repair_code(clean_code, err_msg, spec, beat)
             is_valid, err_msg = validate_synthesized_visual_code(clean_code)
