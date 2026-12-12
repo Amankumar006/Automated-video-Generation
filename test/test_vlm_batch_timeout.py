@@ -1,9 +1,36 @@
 import time
 from pathlib import Path
+from unittest.mock import MagicMock
 
 from PIL import Image
 
 from pipeline.vlm_critic import VLMCritic
+from pipeline.quota_tracker import quota_tracker
+
+
+def test_vision_timeout_tries_another_model_and_reuses_success(monkeypatch, tmp_path):
+    image = tmp_path / "frame.png"
+    Image.new("RGB", (32, 64)).save(image)
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.setattr("pipeline.vlm_critic.MODEL_FALLBACKS", ["slow", "working"])
+    mock_genai = MagicMock()
+    monkeypatch.setattr("pipeline.vlm_critic.genai", mock_genai)
+    critic = VLMCritic()
+
+    def generate(model, prompt, image):
+        if model == "slow":
+            raise TimeoutError("deadline")
+        return MagicMock(text='{"overall_score": 9, "passed": true, "detected_entities": [], "suggested_patches": []}')
+
+    mock_genai.GenerativeModel.side_effect = lambda name: name
+    monkeypatch.setattr(critic, "_generate_with_timeout", generate)
+    spec = {"title": "Test", "beats": [{"beat_id": 1}], "math_formulas": []}
+    first = critic.audit_keyframe(str(image), spec, 1)
+    second = critic.audit_keyframe(str(image), spec, 1)
+    assert first["model_used"] == second["model_used"] == "working"
+    assert first["inspection_status"] == "inspected"
+    assert quota_tracker.is_healthy("gemini_vision")
+    assert [call.args[0] for call in mock_genai.GenerativeModel.call_args_list] == ["slow", "working", "working"]
 
 
 def test_vlm_batch_timeout_fails_closed(monkeypatch, tmp_path: Path):
