@@ -336,7 +336,7 @@ def test_fetch_candidates_for_pillar_deduplication():
     }
 
     blog_candidates = fetch_candidates_for_pillar("blogs", limit=5, history=test_history)
-    perk_candidates = fetch_candidates_for_pillar("perks", limit=5, history=test_history)
+    perk_candidates = fetch_candidates_for_pillar("perks", limit=5, history=test_history, allow_stale=True)
 
     assert all(b["id"] != "blog_openai_o3_mini" for b in blog_candidates)
     assert all(p["id"] != "perk_anthropic_startup_program" for p in perk_candidates)

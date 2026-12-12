@@ -39,9 +39,10 @@ if API_KEY and genai is not None:
         print(f"⚠️ Warning: genai.configure failed in vlm_critic: {e}")
 
 _raw_models = [
+    os.getenv("VLM_GEMINI_MODEL_NAME", "gemini-3.1-flash-lite"),
+    "gemini-3.1-flash-lite",
     os.getenv("GEMINI_MODEL_NAME", "gemini-3.8-flash"),
     "gemini-3.8-flash",
-    "gemini-3.1-flash-lite",
     "gemini-2.5-flash",
     "gemini-flash-latest"
 ]
@@ -113,7 +114,9 @@ class VLMCritic:
         self.api_key = api_key or os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or API_KEY
         self.request_timeout_seconds = float(os.getenv("VLM_CRITIC_TIMEOUT_SECONDS", "20"))
         self.batch_timeout_seconds = float(os.getenv("VLM_CRITIC_BATCH_TIMEOUT_SECONDS", "120"))
-        if self.api_key:
+        self.preferred_model = None
+        self.exhausted_models = set()
+        if self.api_key and genai is not None:
             genai.configure(api_key=self.api_key)
 
     def _generate_with_timeout(self, model: Any, prompt: str, pil_img: Image.Image):
@@ -122,7 +125,10 @@ class VLMCritic:
 
         def worker():
             try:
-                result_queue.put((True, model.generate_content([prompt, pil_img])))
+                result_queue.put((True, model.generate_content(
+                    [prompt, pil_img],
+                    request_options={"timeout": self.request_timeout_seconds, "retry": None},
+                )))
             except Exception as exc:  # pragma: no cover - provider-specific errors
                 result_queue.put((False, exc))
 
@@ -190,7 +196,13 @@ class VLMCritic:
             print("ℹ️ [VLMCritic] No Gemini API key configured or genai unavailable. Skipping Gemini Vision.")
             primary_failed = True
         else:
-            for model_cand in MODEL_FALLBACKS:
+            models = list(MODEL_FALLBACKS)
+            if self.preferred_model in models:
+                models.remove(self.preferred_model)
+                models.insert(0, self.preferred_model)
+            for model_cand in models:
+                if model_cand in self.exhausted_models:
+                    continue
                 try:
                     model = genai.GenerativeModel(model_cand)
                     response = self._generate_with_timeout(model, prompt, pil_img)
@@ -209,18 +221,20 @@ class VLMCritic:
                     data["provider_unavailable"] = False
                     data["inspection_status"] = "inspected"
                     quota_tracker.record_success("gemini_vision")
+                    self.preferred_model = model_cand
                     break
                 except Exception as e:
                     last_error = e
                     primary_failed = True
                     err_msg = str(e)
                     if isinstance(e, TimeoutError):
-                        print(f"⏱️ [VLMCritic] Gemini Vision timed out after {self.request_timeout_seconds:.0f}s; using fallback.")
-                        break
+                        print(f"⏱️ [VLMCritic] '{model_cand}' timed out after {self.request_timeout_seconds:.0f}s; trying the next vision model.")
+                        continue
                     if is_quota_error(e) or "resourceexhausted" in err_msg.lower() or "429" in err_msg:
                         # Daily model quotas can differ; a model-scoped 429 does
                         # not establish that every configured vision model is out.
                         if "model:" in err_msg.lower() or "quota_dimensions" in err_msg.lower():
+                            self.exhausted_models.add(model_cand)
                             print(f"⚠️ [VLMCritic] Model-specific quota exhausted on '{model_cand}'; trying the next vision model.")
                             continue
                         quota_tracker.record_exhausted("gemini_vision", f"Quota error on {model_cand}: {err_msg}")
